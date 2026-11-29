@@ -414,6 +414,15 @@ def check_assets(root, fu_root, native_root):
     body_idle = swarm_anim['animatedParts']['parts']['body']['partStates']['body']['idle']['properties']['image']
     assert body_idle == '<partImage>:<aggro>idle.<frame>'
     assert all(state.get('loop') for state in swarm_anim['animatedParts']['stateTypes']['body']['states'].values())
+    # action-animate → aggro with animationTime one-shots ~4 frames then freezes the body
+    # (and radial portrait) on the last frame. Keep the looping idle state; flip the
+    # <aggro> tag while hostile so the same 8-frame cycle continues on the aggro row.
+    swarm_behavior = swarm_monster['baseParameters']['behaviorConfig']
+    assert swarm_behavior['foundTargetActions'] == []
+    assert swarm_behavior['concurrentActions'] == [
+        {'name': 'action-globaltag', 'parameters': {'tagName': 'aggro', 'tag': ''}}]
+    assert swarm_behavior['concurrentHostileActions'] == [
+        {'name': 'action-globaltag', 'parameters': {'tagName': 'aggro', 'tag': 'aggro'}}]
     overload_lua = (mod / 'objects/bees/fubeesgenetics/overloadapiary/overloadapiary.lua').read_text()
     assert 'function tryBeeSpawn() end' in overload_lua
     passed('S17 powered apiary has no capturable world-bee species')

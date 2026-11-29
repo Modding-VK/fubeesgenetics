@@ -31,16 +31,7 @@
       "keepTargetInRange": 32,
       "targetOutOfSightTime": 10,
       "hurtWaitForGround": false,
-      "foundTargetActions": [
-        {
-          "name": "action-animate",
-          "parameters": {
-            "stateType": "body",
-            "state": "aggro",
-            "animationTime": 0.6
-          }
-        }
-      ],
+      "foundTargetActions": [],
       "fleeActions": [],
       "hostileActions": [
         {
@@ -133,7 +124,15 @@
           }
         }
       ],
-      "concurrentHostileActions": [],
+      "concurrentHostileActions": [
+        {
+          "name": "action-globaltag",
+          "parameters": {
+            "tagName": "aggro",
+            "tag": "aggro"
+          }
+        }
+      ],
       "deathActions": []
     },
     "touchDamage": {

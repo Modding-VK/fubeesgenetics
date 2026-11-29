@@ -77,9 +77,13 @@ gigante do FU.
 - `301128e`: folha local relativa + `<partImage>` + `loop=true`, mas um
   reencode 8-bit **sem `tRNS`** flattenou o campo transparente para branco
   opaco (quadrado com pontos; ciclo visualmente morto).
-- Correção atual: **cópia binária** de `nanoswarm.png` do pin FU (depth 2 +
-  `tRNS` índice 0), frames/`partImage`/`loop` inalterados; sem combate do
-  Nanobot. Não reencodear a folha.
+- `f5effe7`: cópia binária de `nanoswarm.png` (depth 2 + `tRNS` índice 0).
+- Após alpha ok, o corpo ainda **congelava ~4 frames** no spawn/retrato: o
+  `foundTargetActions` com `action-animate` → `aggro` e `animationTime: 0.6`
+  tocava o estado uma vez e deixava o animator no último frame (retrato e
+  mundo). Correção: `foundTargetActions` vazio; o estado `idle` continua em
+  `loop`; `concurrentHostileActions` só liga a tag `aggro` (folha
+  `aggroidle`→`aggro`) sem sair do ciclo. Sem projéteis `hiveswarm`.
 
 ### Disparo de ferrão
 

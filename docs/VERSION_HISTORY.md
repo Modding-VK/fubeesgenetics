@@ -1,5 +1,7 @@
 ## 3.0.4-dev
 
+Bee swarm body: drop `foundTargetActions` `action-animate`/`animationTime` (froze after ~4 frames on spawn and in the radial portrait). Keep looping `idle` and flip the `aggro` global tag only while hostile.
+
 Genetic Queen Filter: toggle beside Reset Profile switches adaptive reference updates between **aggressive** (copy approved gene) and **gradual** (±1 displayed point toward the queen). Mode persisted in `storage.referenceMode`; UI caption updates only on change. See [GQF_REFERENCE_MODE.md](GQF_REFERENCE_MODE.md).
 
 Bee swarm pets: ship local Nanobot-equivalent `swarm.png`/`swarm.frames` with relative `body.monsterpart` and `<partImage>` tags so the 8-frame idle cycle runs (fixes single-frame body since spawn). No Nanobot combat port. Replace 301128e’s reencoded sheet (dropped `tRNS` → opaque white box) with a binary copy of pinned FU `nanoswarm.png`.
