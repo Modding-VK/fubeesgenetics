@@ -53,12 +53,13 @@ A Filled Capture Pod guarda parâmetros resolvidos do monstro. O controlador
 de voo, seguimento, contato e recolhimento vem do Starbound e do FU.
 A animação do corpo copia o Nanobot Swarm só no nível de sprite: mesma grade
 8×4 (`idle`/`fire`/`aggro`/`fire2`), tags `<partImage>:<aggro>idle.<frame>` e
-partículas `hoverbikedownthrust`. A folha local `swarm.png` + `swarm.frames` é
-a folha FU `nanoswarm` (pin em `tools/upstream.json`) em PNG 8-bit, com
-`body.monsterpart` relativo na categoria `fubeesgenetics_swarm`. A cápsula
-grava `selectedParts`, `colorSwap` (`7a7a7a` → cor da espécie) e
-`capturable=true`. Não se portam projéteis `hiveswarm`, IA nem movimento do
-Nanobot. Crédito da folha: equipe FU (CC BY 4.0).
+partículas `hoverbikedownthrust`. A folha local `swarm.png` + `swarm.frames` é **cópia binária** da folha FU
+`nanoswarm` (pin e hash blob em `tools/upstream.json`), inclusive o chunk
+`tRNS` no índice 0. `body.monsterpart` é relativo na categoria
+`fubeesgenetics_swarm`. A cápsula grava `selectedParts`, `colorSwap`
+(`7a7a7a` → cor da espécie) e `capturable=true`. Não se portam projéteis
+`hiveswarm`, IA nem movimento do Nanobot. Crédito da folha: equipe FU
+(CC BY 4.0).
 
 O Nanobot dispara projéteis `hiveswarm` a cada 0,1 s (nuvem visual/dano
 elétrico). As bee swarms **não** copiam essa cadência: viola
@@ -73,8 +74,12 @@ gigante do FU.
 - `62eb183`: monsterpart com path absoluto → `partImage` inválido (só partículas).
 - `6539445`: path absoluto hardcoded na `.animation` → corpo visível mas **frame
   único** desde o spawn (folha/`.frames` não ciclavam como no Nanobot).
-- Correção atual: folha+frames locais relativos + `<partImage>`, estados de
-  corpo com `loop=true`, sem combate do Nanobot.
+- `301128e`: folha local relativa + `<partImage>` + `loop=true`, mas um
+  reencode 8-bit **sem `tRNS`** flattenou o campo transparente para branco
+  opaco (quadrado com pontos; ciclo visualmente morto).
+- Correção atual: **cópia binária** de `nanoswarm.png` do pin FU (depth 2 +
+  `tRNS` índice 0), frames/`partImage`/`loop` inalterados; sem combate do
+  Nanobot. Não reencodear a folha.
 
 ### Disparo de ferrão
 

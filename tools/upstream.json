@@ -183,6 +183,8 @@
     "bees/bees/stellar.png": "d8d0c6a8db2cf26027fc0deae108965cd0e60b16",
     "bees/bees/sweat.png": "71f2ba2ff63ff6bf087edd8615896eacf7cc17d8",
     "bees/bees/tunguskudae.png": "0a230303d66e582e945efc4196046c3b8d872e98",
-    "bees/bees/xenodaemonae.png": "781e8cf5e89189f2cfc9204e44452319bbc151f2"
+    "bees/bees/xenodaemonae.png": "781e8cf5e89189f2cfc9204e44452319bbc151f2",
+    "monsters/flyers/nanoswarm/nanoswarm.png": "ca20f0a7ee395a2335b06d0baf8fe1a776d9ded7",
+    "monsters/flyers/nanoswarm/nanoswarm.frames": "9e5e897290fb37474294b0d7084fa724b480de11"
   }
 }

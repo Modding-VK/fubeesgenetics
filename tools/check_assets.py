@@ -9,7 +9,7 @@ import zlib
 def png_size(path):
     data = path.read_bytes()
     assert data[:8] == b'\x89PNG\r\n\x1a\n', path
-    offset, pixels, size, channels, palette = 8, b'', None, None, False
+    offset, pixels, size, channels, depth, palette = 8, b'', None, None, None, False
     while offset < len(data):
         length = struct.unpack('>I', data[offset:offset+4])[0]
         kind = data[offset+4:offset+8]
@@ -18,17 +18,38 @@ def png_size(path):
         assert zlib.crc32(kind + payload) & 0xffffffff == crc, path
         if kind == b'IHDR':
             w,h,depth,color,compression,filtering,interlace = struct.unpack('>IIBBBBB',payload)
-            assert depth == 8 and color in (3, 6) and (compression,filtering,interlace) == (0,0,0), path
-            channels = 1 if color == 3 else 4
-            size = w,h
+            # Indexed FU sheets may use 1/2/4-bit depth; RGBA stays 8-bit.
+            if color == 3:
+                assert depth in (1, 2, 4, 8) and (compression, filtering, interlace) == (0, 0, 0), path
+                channels = 1
+            else:
+                assert depth == 8 and color == 6 and (compression, filtering, interlace) == (0, 0, 0), path
+                channels = 4
+            size = w, h
         elif kind == b'PLTE': palette = True
         elif kind == b'IDAT': pixels += payload
         offset += length + 12
         if kind == b'IEND': break
-    assert size and (channels == 4 or palette), path
-    assert len(zlib.decompress(pixels)) == size[1] * (1+size[0]*channels), path
+    assert size and depth and (channels == 4 or palette), path
+    row = 1 + (size[0] * depth * channels + 7) // 8
+    assert len(zlib.decompress(pixels)) == size[1] * row, path
     assert offset == len(data), path
     return size
+
+
+def _png_trns_first(data):
+    offset = 8
+    while offset < len(data):
+        length = struct.unpack('>I', data[offset:offset+4])[0]
+        kind = data[offset+4:offset+8]
+        payload = data[offset+8:offset+8+length]
+        if kind == b'tRNS':
+            assert payload, 'empty tRNS'
+            return payload[0]
+        offset += length + 12
+        if kind == b'IEND':
+            break
+    raise AssertionError('PNG missing tRNS chunk')
 
 
 def apply_patch(document, operations):
@@ -374,7 +395,13 @@ def check_assets(root, fu_root, native_root):
         'type': 'body',
         'frames': {'body': 'swarm.png'},
     }
-    assert png_size(swarm_dir / 'swarm.png') == (192, 96)
+    swarm_png = swarm_dir / 'swarm.png'
+    assert png_size(swarm_png) == (192, 96)
+    # Indexed FU nanoswarm sheet: palette index 0 must stay transparent (tRNS).
+    # Dropping tRNS turns the clear field into an opaque white 24×24 box in-game.
+    swarm_png_bytes = swarm_png.read_bytes()
+    assert b'tRNS' in swarm_png_bytes, swarm_png
+    assert _png_trns_first(swarm_png_bytes) == 0, swarm_png
     swarm_frames = asset_json((swarm_dir / 'swarm.frames').read_text())['frameGrid']
     assert swarm_frames['size'] == [24, 24] and swarm_frames['dimensions'] == [8, 4]
     assert swarm_frames['names'][0] == [f'idle.{i}' for i in range(1, 9)]

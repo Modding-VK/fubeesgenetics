@@ -1,6 +1,6 @@
 ## 3.0.4-dev
 
-Bee swarm pets: ship local Nanobot-equivalent `swarm.png`/`swarm.frames` with relative `body.monsterpart` and `<partImage>` tags so the 8-frame idle cycle runs (fixes single-frame body since spawn). No Nanobot combat port.
+Bee swarm pets: ship local Nanobot-equivalent `swarm.png`/`swarm.frames` with relative `body.monsterpart` and `<partImage>` tags so the 8-frame idle cycle runs (fixes single-frame body since spawn). No Nanobot combat port. Replace 301128e’s reencoded sheet (dropped `tRNS` → opaque white box) with a binary copy of pinned FU `nanoswarm.png`.
 
 Swarm Assembler encapsulation cycle reduced from 60 s to 15 s (`duration` only; `scriptDelta` unchanged).
 
