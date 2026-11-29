@@ -4,49 +4,47 @@
 
 - Nome público / ID: Swarm Assembler / `fubeesgenetics_swarmassembler`
 - Processo: Queen + drones + chip + Capture Pod → cápsula com enxame
-- Reconhecer: **ovo/pressão âmbar** preso num berço metálico; escotilha hex da
-  Queen à esquerda; magazine vertical de 3 hex de drones à direita; plinto com
-  docas de pod/saída
-- Família: aço frio + latão/âmbar (encapsular); silhueta **não** é o gabinete
-  de 3 colunas do Hybridizer/Analyzer
-- Silhueta dominante: cápsula oval vertical no berço (“Hive Encapsulation Cradle”)
+- Reconhecer: **torre de pressão** com tubo de mel/âmbar dominante (linguagem
+  Apex Pod), hatch hex da Queen, coluna de 3 hex de drones, plinto com docas
+- Família: aço do Analyzer + âmbar FU (Bee Station/Refuge); **não** gabinete
+  Hybridizer de 3 colunas
+- Silhueta dominante: cilindro vertical de encapsulação (“Honey Press Tower”)
 
 ## Geometria
 
-- Ângulo: frente + lateral direita (magazine/plinto); sem face superior/inferior
-- Base e pés: arestas inferiores horizontais; quatro pés na linha y=68–71
-- Canvas: **64×72** mundo; ícone 20×20
-- Ocupação: `spaces` **8×9**, `imagePosition` [0,0], `anchors` bottom
-- Origem: `dualImage` relativo `swarmassembler.png`; shell no path absoluto
-- Escala: 40×32 → 48×40 → 56×64 (caixa) → **64×72** (berço novo)
+- Ângulo: frente + lateral direita; sem face superior/inferior
+- Base e pés: arestas inferiores horizontais; quatro pés na mesma linha
+- Canvas: **64×80** (classe de altura do Auto Refugee); ícone 20×20
+- Ocupação: `spaces` **8×10**, `imagePosition` [0,0], `anchors` bottom
+
+## Referências permitidas (arte)
+
+**Proibido** usar a textura própria / tip anterior do Swarm Assembler como
+referência de estilo. Só:
+
+| Fonte | Asset | Lição |
+| --- | --- | --- |
+| Vanilla | Apex Pod, Pixel Compressor, Furnace III, Terramart | Cápsula alta; chassis industrial |
+| FU | Apiary, Bee Station, Bee Refuge | Âmbar/mel; peça dominante |
+| Este mod | Analyzer, Hybridizer (contraste), Auto Refugee | Aço Analyzer; altura 64×80; evitar layout Hybridizer |
+
+Prancha: store `media/swarmassembler/reference-board-external-3x.png` e
+`media/swarmassembler/refs/` (sem PNG do Assembler).
+Medidas: [SPRITE_SOURCES](SPRITE_SOURCES.md). Tools:
+store `docs/assembler-art-tooling.md`.
 
 ## Estados e overlays
 
-| Estado | Partes | Notas |
-| --- | --- | --- |
-| Queen | `queenGlow` | Hex vazio na escotilha esquerda |
-| Gauge 0–3 | `droneGlow1`–`3` | Magazine direita, baixo→cima |
-| LED / pod / chip / output | `ledGlow`, `podDisplay`, `chipGlow`, `outputDisplay` | Plinto e soquete superiores |
+| Estado | Partes |
+| --- | --- |
+| Queen | `queenGlow` |
+| Gauge 0–3 | `droneGlow1`–`3` (baixo→cima) |
+| LED / pod / chip / output | `ledGlow`, `podDisplay`, `chipGlow`, `outputDisplay` |
 
 - `shell` zLevel 0; overlays zLevel ≥ 1
 - Sem `queenRim` / `queenCell` / `droneCell*`
 
-## Referências de arte
-
-- Prancha e PNGs: store do projeto `media/swarmassembler/reference-board-3x.png`
-  e `media/swarmassembler/refs/` (vanilla Apex Pod / Pixel Compressor / Terramart,
-  FU Apiary–Bee Station–Refuge, Analyzer / Hybridizer / Auto Refugee).
-- Medidas: [SPRITE_SOURCES](SPRITE_SOURCES.md); estilo: Starbounder Guide:Art
-  (4 tons, sem dither) + [STARBOUND_MACHINE_SPRITES](STARBOUND_MACHINE_SPRITES.md).
-- Fluxo de tools: store
-  `docs/assembler-art-tooling.md` (`/home/ubuntu/pixel-art-tools`).
-
 ## Entrega
 
-- PNGs + `.animation` / `.object` em
-  `FUBeesGenetics/objects/bees/fubeesgenetics/swarmassembler/`
-- Método: Pillow + PixelForge (`hue_ramp`, `quality_audit`); RGBA 0/255
-- Prévias: `media/swarmassembler/` no store do projeto
-- QA: `quality_audit.py` no PNG; `run_checks.py`
+- Método: Pillow + PixelForge (`quality_audit`); RGBA 0/255; 4 tons/material
 - Conferência OpenStarbound pendente (PAK só via Action)
-- SCRIPTING_PERFORMANCE: overlays declarativos; `setAnimationState` só ao mudar
