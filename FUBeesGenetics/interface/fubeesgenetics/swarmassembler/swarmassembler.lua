@@ -5,13 +5,69 @@ local statusLabels = {
   OUTPUT = "Clear the output slot.", WORKING = "Encapsulating swarm...",
   RECOVERY = "Clear the input slots to recover the reserved items."
 }
-local arrow = "/interface/catalystfuelrefinery/arrowfull.png?scalenearest=4;2?setcolor=ffaf4d"
+local arrow = "/interface/fubeesgenetics/swarmassembler/arrowfull.png?setcolor=ffaf4d"
 local cache, pending, current, containerId, elapsed, queued
 
 local function setText(name, value)
   if cache[name] == value then return end
   widget.setText(name, value)
   cache[name] = value
+end
+
+-- FU bee sheets face right. Cover the native icon and draw the same
+-- sheet flipped, only for the queen and drone slots.
+local function beeKey(item)
+  if not item then return "" end
+  local params = item.parameters
+  local species = ""
+  if type(params) == "table" then
+    local lineage = params.hybridLineage
+    if type(lineage) == "table" and type(lineage.speciesId) == "string" then
+      species = lineage.speciesId
+    end
+    if type(params.genome) == "string" then species = species .. params.genome end
+  end
+  return item.name .. species
+end
+
+local function flippedBeeIcon(item)
+  local data = root.itemConfig(item)
+  local icon = data and data.config and data.config.inventoryIcon
+  local image
+  if type(icon) == "string" then
+    image = icon
+  elseif type(icon) == "table" then
+    local first = icon[1]
+    if type(first) == "string" then image = first
+    elseif type(first) == "table" then image = first.image end
+  end
+  if type(image) ~= "string" or image == "" then return nil end
+  if image:sub(1, 1) ~= "/" then
+    local directory = data.directory or ""
+    if directory ~= "" and directory:sub(-1) ~= "/" then directory = directory .. "/" end
+    image = directory .. image
+  end
+  return image .. "?flipx"
+end
+
+local function refreshBeeIcons()
+  for slot = 0, 3 do
+    local item = world.containerItemAt(containerId, slot)
+    local key = beeKey(item)
+    if cache["bee" .. slot] ~= key then
+      cache["bee" .. slot] = key
+      local name, cover = "slotBee" .. slot, "slotCover" .. slot
+      local icon = item and flippedBeeIcon(item)
+      if icon then
+        widget.setImage(name, icon)
+        widget.setVisible(name, true)
+        widget.setVisible(cover, true)
+      else
+        widget.setVisible(name, false)
+        widget.setVisible(cover, false)
+      end
+    end
+  end
 end
 
 local function render(state)
@@ -51,6 +107,11 @@ function init()
   widget.setButtonEnabled("encapsulate", false)
   widget.setVisible("arrowFill", false)
   widget.setVisible("elementIcon", false)
+  for slot = 0, 3 do
+    widget.setVisible("slotBee" .. slot, false)
+    widget.setVisible("slotCover" .. slot, false)
+  end
+  refreshBeeIcons()
 end
 
 function encapsulate()
@@ -72,6 +133,7 @@ function update(dt)
     queued = nil
   elseif not pending and elapsed >= 1 then
     elapsed = 0
+    refreshBeeIcons()
     pending = world.sendEntityMessage(containerId, "fubeesgenetics.swarm.getState")
   end
 end

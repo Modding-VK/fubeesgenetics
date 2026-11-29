@@ -20,14 +20,18 @@
   lateral. Não há tampo
 - Base e pés: aresta inferior do corpo horizontal na passagem da
   lateral; quatro pés (dois na frente, dois na lateral) na mesma linha
-- Canvas: **56×56**; ícone 20×20
-- Ocupação: `spaces` **7×7**, `imagePosition` [0,0], `anchors` bottom
+- Canvas: **64×72**; ícone 20×20
+- Ocupação: `spaces` **8×9**, `imagePosition` [0,0], `anchors` bottom
 - Queen: hex flat-top no centro da face (topo e base planos, lados
-  verticais, ombros de 1 px por linha)
-- Drones: três hex flat-top na fileira de baixo da face
-- Capture Pod: janela brass à esquerda da boca; saída à direita.
-  `podDisplay` usa `capturepod.png?scalenearest=0.5`
-- Chip: tela ciano quadrada na lateral (linguagem do Analyzer)
+  verticais, ombros de 1 px por linha). Cheio, desenha
+  `swarmqueenbee.png` (cabeça à esquerda), `fullbright` false
+- Drones: três hex flat-top na fileira de baixo da face;
+  `swarmdronebee.png`, cabeça à esquerda
+- Capture Pod: nicho brass 16×16 à esquerda da boca.
+  `podDisplay` usa `capturepod.png` em escala 1
+- Saída: nicho brass 16×16 à direita, `filledcapturepodicon.png` em escala 1
+- Chip: nicho brass 16×16 na face lateral, `aichip.png` em escala 1.
+  Sem retângulo ciano pintado
 
 ## Referências permitidas (arte)
 
@@ -40,9 +44,9 @@ referência de estilo. A comparação original/proposta serve só para revisão.
 | FU | Apiary, Bee Station, Bee Refuge | Âmbar/latão |
 | Este mod | Analyzer, Hybridizer (contraste), Auto Refugee | Aço e escala; evitar o layout do Hybridizer |
 
-Pranchas: store `media/swarmassembler/proposal-hex-press-56x56-4x.png`,
-`detail-hexpress-*.png`, `armed-hex-press-56x56-4x.png`,
-`original-vs-hex-press-4x.png`, `proportions-hex-press-3x.png`.
+Pranchas: store `media/swarmassembler/proposal-slots-64x72-4x.png`,
+`armed-slots-64x72-4x.png`, `detail-slots-pod-chip-3x.png`,
+`detail-queen-bee-8x.png`, `original-vs-slots-3x.png`.
 Medidas: [SPRITE_SOURCES](SPRITE_SOURCES.md).
 
 ## Materiais
@@ -67,5 +71,5 @@ Medidas: [SPRITE_SOURCES](SPRITE_SOURCES.md).
 ## Entrega
 
 - Método: Pillow, RGBA 0/255, hex desenhado linha a linha sem buracos
-- Conferência estática: larguras do hex, quatro pés na linha y=55, topo vazio acima de y=4
+- Conferência estática: larguras do hex, quatro pés na linha y=71, topo vazio acima de y=4, nichos interiores 16×16
 - Conferência OpenStarbound pendente (PAK só via Action)

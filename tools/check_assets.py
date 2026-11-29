@@ -101,26 +101,45 @@ def check_assets(root, fu_root, native_root):
     swarm_orientation, = swarm_object['orientations']
     assert swarm_object['inventoryIcon'] == 'swarmassemblericon.png'
     assert swarm_orientation['dualImage'] == 'swarmassembler.png'
-    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(7) for y in range(7)}
+    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(8) for y in range(9)}
     swarm_dir = mod / 'objects/bees/fubeesgenetics/swarmassembler'
-    assert png_size(swarm_dir / 'swarmassembler.png') == (56, 56)
+    assert png_size(swarm_dir / 'swarmassembler.png') == (64, 72)
     assert png_size(swarm_dir / 'swarmassemblericon.png') == (20, 20)
+    assert png_size(swarm_dir / 'swarmqueenbee.png') == (14, 12)
+    assert png_size(swarm_dir / 'swarmdronebee.png') == (8, 7)
     swarm_art = docs[mod / swarm_object['animation'].lstrip('/')]['animatedParts']['parts']
     assert swarm_art['shell']['properties']['image'] == '/objects/bees/fubeesgenetics/swarmassembler/swarmassembler.png'
-    # Base 56x64 paints hexagonal queen/drone alcoves + Capture Pod bay. State
-    # overlays (queenGlow, droneGlow1-3, led/pod/chip/output) fill recesses only —
-    # no queenRim/queenCell/droneCell Hybridizer frames that covered the capsule.
-    assert 'capturepod.png' in swarm_art['podDisplay']['partStates']['pod']['on']['properties']['image']
-    assert 'scalenearest=0.5' in swarm_art['podDisplay']['partStates']['pod']['on']['properties']['image']
+    # Hex Press 64x72: queen/drone alcoves plus 16px pod, output and chip niches.
+    # Item textures are unscaled so the real Capture Pod and A.I. Chip read.
+    pod_image = swarm_art['podDisplay']['partStates']['pod']['on']['properties']['image']
+    chip_image = swarm_art['chipGlow']['partStates']['chip']['on']['properties']['image']
+    queen_image = swarm_art['queenGlow']['partStates']['queen']['on']['properties']['image']
+    assert pod_image == '/items/throwables/capturepod.png'
+    assert chip_image == '/items/generic/crafting/matterassembler/aichip.png'
+    assert queen_image.endswith('/swarmqueenbee.png')
+    assert 'scalenearest' not in pod_image and 'scalenearest' not in chip_image
     expected = {'shell', 'queenGlow', 'droneGlow1', 'droneGlow2', 'droneGlow3',
                 'ledGlow', 'podDisplay', 'chipGlow', 'outputDisplay'}
     assert set(swarm_art) == expected
     assert swarm_art['shell']['properties'].get('zLevel', 0) == 0
     assert all(swarm_art[part]['properties']['zLevel'] >= 1 for part in expected - {'shell'})
-    assert swarm_art['queenGlow']['properties']['fullbright'] is True
-    assert swarm_art['droneGlow1']['properties']['fullbright'] is True
+    assert swarm_art['queenGlow']['properties']['fullbright'] is False
+    assert swarm_art['droneGlow1']['properties']['fullbright'] is False
     assert swarm_art['ledGlow']['properties']['fullbright'] is True
-    assert swarm_art['chipGlow']['properties']['fullbright'] is True
+    assert swarm_art['chipGlow']['properties']['fullbright'] is False
+    ui_dir = mod / 'interface/fubeesgenetics/swarmassembler'
+    assert png_size(ui_dir / 'arrow.png') == (40, 22)
+    assert png_size(ui_dir / 'arrowfull.png') == (40, 22)
+    assert png_size(ui_dir / 'slotpad.png') == (16, 16)
+    assert swarm_ui['arrowBase']['file'] == '/interface/fubeesgenetics/swarmassembler/arrow.png'
+    assert 'arrowfull.png?setcolor=ffaf4d' in swarm_ui['arrowFill']['file']
+    assert 'scalenearest' not in swarm_ui['arrowFill']['file']
+    for slot in range(4):
+        assert swarm_ui[f'slotCover{slot}']['zlevel'] == 4
+        assert swarm_ui[f'slotBee{slot}']['zlevel'] == 5
+        assert swarm_ui[f'slotBee{slot}']['mouseTransparent'] is True
+    pane_lua = (ui_dir / 'swarmassembler.lua').read_text()
+    assert '?flipx' in pane_lua and 'containerItemAt' in pane_lua
     assert not {'queenRim', 'queenCell', 'droneCell1', 'droneCell2', 'droneCell3'} & set(swarm_art)
     assert 'on' in swarm_art['queenGlow']['partStates']['queen']
     assert 'level1' in swarm_art['droneGlow1']['partStates']['gauge']

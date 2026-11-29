@@ -1,5 +1,7 @@
 ## 3.0.4-dev
 
+Swarm Assembler: Hex Press `64×72` / `spaces` 8×9. Capture Pod, output and A.I. Chip niches are 16×16 and show the real item textures at scale 1. Queen and drone alcoves use local head-left bees. Pane flips bee icons (`?flipx` over an opaque pad, slots 0–3 only) on the existing 1 s poll. Work arrow is a local 40×22 with a longer shaft and a smaller head; the progress crop stays `floor(progress*40)` by 22.
+
 Swarm Assembler: new Hex Press world sprite `56×56` / `spaces` 7×7. Honeycomb face (queen hex over three drone hexes), furnace-mouth Capture Pod bay, Analyzer steel + Bee Station brass, right side with amber vein. External refs only. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
 
 Swarm Assembler: Focus Racing pass — canvas `56×64` / `spaces` 7×8 with coherent proportions vs Analyzer/Apex Pod/Auto Refugee; flat-top hexagonal queen/drone alcoves; Capture Pod plinth niche + `podDisplay` @ `scalenearest=0.5`. External refs only. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
