@@ -1,0 +1,42 @@
+{
+  "kind": "fubeesgenetics_swarmfleck",
+  "definition": {
+    "type": "ember",
+    "size": 0.7,
+    "color": [
+      43,
+      33,
+      24,
+      255
+    ],
+    "fade": 0.85,
+    "destructionAction": "fade",
+    "destructionTime": 0.1,
+    "initialVelocity": [
+      0,
+      0.5
+    ],
+    "finalVelocity": [
+      0,
+      1.2
+    ],
+    "approach": [
+      10,
+      10
+    ],
+    "timeToLive": 0.45,
+    "layer": "middle",
+    "variance": {
+      "initialVelocity": [
+        7,
+        7
+      ],
+      "finalVelocity": [
+        5,
+        5
+      ],
+      "size": 0.35,
+      "timeToLive": 0.2
+    }
+  }
+}

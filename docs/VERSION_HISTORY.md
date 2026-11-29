@@ -1,6 +1,8 @@
 ## 3.0.4-dev
 
-Bee swarm pets: absolute local `swarm.png` path so the body draws; four offset echo parts (`bodyB`–`bodyE`) + 0.5 s idle cycle approximate Nanobot cloud volume without `hiveswarm` 0.1 s projectiles. Keep looping idle / aggro tag; no Nanobot combat port.
+Bee swarm pets: absolute `swarm.png` path; body echoes; native `swarmCloud`/`swarmHalo` ember emitters (~dozens of independent motes) instead of `hiveswarm` 0.1 s projectiles (SCRIPTING_PERFORMANCE tradeoff). Keep looping idle / aggro tag; no Nanobot combat port.
+
+Swarm Assembler: drop Hybridizer queen*/drone* overlays that covered the own-world PNG capsule; keep shell + LED/pod/chip/output status.
 
 Swarm Assembler: own world sprite and inventory icon (`swarmassembler.png` 40×32, `swarmassemblericon.png` 20×20); object/`dualImage` and animation shell no longer reuse Hybridizer art. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
 

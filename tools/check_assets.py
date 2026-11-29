@@ -439,8 +439,9 @@ def check_assets(root, fu_root, native_root):
     body_states = swarm_anim['animatedParts']['stateTypes']['body']['states']
     assert all(state.get('loop') for state in body_states.values())
     assert body_states['idle']['frames'] == 8 and body_states['idle']['cycle'] == 0.5
-    # Nanobot visual volume is mostly hiveswarm projectiles (not body parts). We
-    # approximate with static offset echoes of the same looping sheet (no scripts).
+    # Nanobot volume is mostly independent dots (hiveswarm projectiles), not the
+    # body sheet. Approximate with echo parts + native particle emitters — no
+    # 0.1 s hiveswarm spam (SCRIPTING_PERFORMANCE / projectile physics).
     echo_parts = ('bodyB', 'bodyC', 'bodyD', 'bodyE')
     assert set(swarm_anim['animatedParts']['parts']) == {'body', *echo_parts}
     for echo in echo_parts:
@@ -451,6 +452,23 @@ def check_assets(root, fu_root, native_root):
     ):
         image = swarm_anim['animatedParts']['parts']['body']['partStates']['body'][state_name]['properties']['image']
         assert image == f'/monsters/fubeesgenetics/swarm/swarm.png:{expected}.<frame>', (state_name, image)
+    swarm_emitters = swarm_anim['particleEmitters']
+    assert swarm_emitters['swarmCloud']['active'] is True
+    assert swarm_emitters['swarmCloud']['emissionRate'] >= 40
+    assert swarm_emitters['swarmHalo']['active'] is True
+    mote_kinds = {
+        p['particle']
+        for emitter in ('swarmCloud', 'swarmHalo')
+        for p in swarm_emitters[emitter]['particles']
+    }
+    assert mote_kinds >= {
+        'fubeesgenetics_swarmmote', 'fubeesgenetics_swarmfleck', 'fubeesgenetics_swarmember'
+    }
+    particles_dir = mod / 'particles'
+    for kind in sorted(mote_kinds):
+        particle = asset_json((particles_dir / f'{kind}.particle').read_text())
+        assert particle['kind'] == kind
+        assert particle['definition']['type'] == 'ember'
     # action-animate → aggro with animationTime one-shots ~4 frames then freezes the body
     # (and radial portrait) on the last frame. Keep the looping idle state; flip the
     # <aggro> tag while hostile so the same 8-frame cycle continues on the aggro row.

@@ -1,0 +1,42 @@
+{
+  "kind": "fubeesgenetics_swarmmote",
+  "definition": {
+    "type": "ember",
+    "size": 0.9,
+    "color": [
+      122,
+      122,
+      122,
+      255
+    ],
+    "fade": 0.8,
+    "destructionAction": "fade",
+    "destructionTime": 0.12,
+    "initialVelocity": [
+      0,
+      1.5
+    ],
+    "finalVelocity": [
+      0,
+      2.5
+    ],
+    "approach": [
+      14,
+      14
+    ],
+    "timeToLive": 0.55,
+    "layer": "middle",
+    "variance": {
+      "initialVelocity": [
+        6,
+        6
+      ],
+      "finalVelocity": [
+        5,
+        5
+      ],
+      "size": 0.45,
+      "timeToLive": 0.25
+    }
+  }
+}

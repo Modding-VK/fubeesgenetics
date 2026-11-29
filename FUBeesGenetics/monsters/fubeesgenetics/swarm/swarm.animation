@@ -482,12 +482,12 @@
   "particleEmitters": {
     "flames": {
       "active": true,
-      "emissionRate": 15,
+      "emissionRate": 20,
       "offsetRegion": [
-        -0.625,
-        -1.25,
-        0.625,
-        1.25
+        -0.75,
+        -1.35,
+        0.75,
+        1.35
       ],
       "particles": [
         {
@@ -567,6 +567,48 @@
       "particles": [
         {
           "particle": "monsterlevelup"
+        }
+      ]
+    },
+    "swarmCloud": {
+      "active": true,
+      "emissionRate": 48,
+      "offsetRegion": [
+        -1.1,
+        -1.4,
+        1.1,
+        1.4
+      ],
+      "particles": [
+        {
+          "particle": "fubeesgenetics_swarmmote"
+        },
+        {
+          "particle": "fubeesgenetics_swarmfleck"
+        },
+        {
+          "particle": "fubeesgenetics_swarmmote"
+        },
+        {
+          "particle": "fubeesgenetics_swarmfleck"
+        }
+      ]
+    },
+    "swarmHalo": {
+      "active": true,
+      "emissionRate": 18,
+      "offsetRegion": [
+        -1.6,
+        -1.7,
+        1.6,
+        1.7
+      ],
+      "particles": [
+        {
+          "particle": "fubeesgenetics_swarmember"
+        },
+        {
+          "particle": "fubeesgenetics_swarmmote"
         }
       ]
     }

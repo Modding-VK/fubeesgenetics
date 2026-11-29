@@ -1,0 +1,42 @@
+{
+  "kind": "fubeesgenetics_swarmember",
+  "definition": {
+    "type": "ember",
+    "size": 0.75,
+    "color": [
+      234,
+      180,
+      80,
+      220
+    ],
+    "fade": 0.9,
+    "destructionAction": "shrink",
+    "destructionTime": 0.15,
+    "initialVelocity": [
+      0,
+      2
+    ],
+    "finalVelocity": [
+      0,
+      3
+    ],
+    "approach": [
+      8,
+      12
+    ],
+    "timeToLive": 0.4,
+    "layer": "front",
+    "variance": {
+      "initialVelocity": [
+        5,
+        5
+      ],
+      "finalVelocity": [
+        4,
+        4
+      ],
+      "size": 0.3,
+      "timeToLive": 0.15
+    }
+  }
+}

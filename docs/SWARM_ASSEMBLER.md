@@ -94,11 +94,16 @@ gigante do FU.
   path absoluto no `body.monsterpart`. O “Dispersing … stamen” do vídeo é
   texto flutuante no spawn; não há string correspondente neste mod.
 - Paridade visual vs Nanobot no runtime: a folha `body` é a mesma (≈16 px/frame).
-  O “volume” e o zumbido denso do Nanobot vêm sobretudo dos projéteis
-  `hiveswarm` a 0,1 s (folha vanilla 18 frames), não de recursors/multi-texture
-  no monstro (FU não tem). Sem portar essa cadência (SCRIPTING_PERFORMANCE),
-  o pet usa **eco estático** de parts `bodyB`–`bodyE` com offsets na mesma
-  folha/`loop`, ciclo idle 0,5 s — só sprite, sem scripts extras.
+  Vídeo 15-53-39: Nanobot/Morbid = **dezenas de pontos independentes**, não a
+  folha única; Orchid vermelho também usa sprites separados. O volume do
+  Nanobot FU vem sobretudo dos projéteis `hiveswarm` a 0,1 s (física + dano).
+  **Tradeoff (SCRIPTING_PERFORMANCE):** não portamos essa cadência. Em troca,
+  emitters nativos do animator (`swarmCloud` ~48/s, `swarmHalo` ~18/s,
+  `flames`/`hoverbikedownthrust` ~20/s) + particles ember próprias
+  (`fubeesgenetics_swarmmote`/`fleck`/`ember`) + ecos `bodyB`–`bodyE`.
+  Sem script novo; custo é de partículas do engine, não da fila de scripting
+  nem de projéteis a 10 Hz. Ordem de grandeza ~40 motes simultâneos (rate×TTL),
+  não medido em CPU no jogo.
 
 ### Disparo de ferrão
 
