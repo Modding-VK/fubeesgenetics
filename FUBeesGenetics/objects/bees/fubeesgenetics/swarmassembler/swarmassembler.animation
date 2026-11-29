@@ -88,8 +88,8 @@
       "queenGlow": {
         "properties": {
           "offset": [
-            0.5,
-            2.0
+            0.55,
+            3.75
           ],
           "centered": false,
           "fullbright": true,
@@ -99,7 +99,7 @@
           "queen": {
             "on": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffcf67?scalenearest=0.45"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffcf67?scalenearest=0.5"
               }
             }
           }
@@ -108,8 +108,8 @@
       "droneGlow1": {
         "properties": {
           "offset": [
-            4.05,
-            0.9
+            4.75,
+            1.6
           ],
           "centered": false,
           "fullbright": true,
@@ -119,17 +119,17 @@
           "gauge": {
             "level1": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.32"
               }
             },
             "level2": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.32"
               }
             },
             "level3": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.32"
               }
             }
           }
@@ -138,8 +138,8 @@
       "droneGlow2": {
         "properties": {
           "offset": [
-            4.05,
-            1.9
+            4.75,
+            3.35
           ],
           "centered": false,
           "fullbright": true,
@@ -149,12 +149,12 @@
           "gauge": {
             "level2": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.32"
               }
             },
             "level3": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.32"
               }
             }
           }
@@ -163,8 +163,8 @@
       "droneGlow3": {
         "properties": {
           "offset": [
-            4.05,
-            2.9
+            4.75,
+            5.1
           ],
           "centered": false,
           "fullbright": true,
@@ -174,7 +174,7 @@
           "gauge": {
             "level3": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.32"
               }
             }
           }
@@ -183,8 +183,8 @@
       "ledGlow": {
         "properties": {
           "offset": [
-            0.65,
-            0.85
+            0.7,
+            2.05
           ],
           "centered": false,
           "fullbright": true,
@@ -208,8 +208,8 @@
       "podDisplay": {
         "properties": {
           "offset": [
-            0.55,
-            0.35
+            0.65,
+            1.05
           ],
           "centered": false,
           "fullbright": false,
@@ -219,7 +219,7 @@
           "pod": {
             "on": {
               "properties": {
-                "image": "/items/throwables/capturepod.png?scalenearest=0.35"
+                "image": "/items/throwables/capturepod.png?scalenearest=0.4"
               }
             }
           }
@@ -228,8 +228,8 @@
       "chipGlow": {
         "properties": {
           "offset": [
-            0.7,
-            3.55
+            0.75,
+            6.35
           ],
           "centered": false,
           "fullbright": true,
@@ -239,7 +239,7 @@
           "chip": {
             "on": {
               "properties": {
-                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=95bfff?scalenearest=0.15"
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=95bfff?scalenearest=0.18"
               }
             }
           }
@@ -248,8 +248,8 @@
       "outputDisplay": {
         "properties": {
           "offset": [
-            4.05,
-            0.35
+            4.7,
+            0.85
           ],
           "centered": false,
           "fullbright": false,
@@ -259,7 +259,7 @@
           "output": {
             "on": {
               "properties": {
-                "image": "/items/active/unsorted/filledcapturepod/filledcapturepodicon.png?scalenearest=0.35"
+                "image": "/items/active/unsorted/filledcapturepod/filledcapturepodicon.png?scalenearest=0.4"
               }
             }
           }

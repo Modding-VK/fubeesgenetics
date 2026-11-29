@@ -124,11 +124,11 @@ ainda precisam de teste no OpenStarbound.
 
 ## Arte do objeto e scripting
 
-Carcaça e ícone próprios: `swarmassembler.png` (48×40 RGBA) e
-`swarmassemblericon.png` (20×20). Ocupação `spaces` 6×5. Frente + faixa
+Carcaça e ícone próprios: `swarmassembler.png` (**56×64** RGBA) e
+`swarmassemblericon.png` (20×20). Ocupação `spaces` **7×8**. Frente + faixa
 lateral direita; base e quatro pés na mesma linha horizontal; câmara-cápsula
-âmbar no centro; baías **vazias** da Queen (esquerda) e de três hexágonos de
-drones (direita) para overlays de estado. Molduras Hybridizer
+âmbar alta no centro; baías **vazias** da Queen (esquerda) e de três hexágonos
+de drones (direita) para overlays de estado. Molduras Hybridizer
 (`queenRim`/`queenCell`/`droneCell*`) que cobriam a cápsula não voltam;
 só glows FullBright alinhados às baías (`queenGlow`, `droneGlow1`–`3`) mais
 LED/pod/chip/output.
