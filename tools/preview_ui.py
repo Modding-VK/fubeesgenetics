@@ -86,6 +86,7 @@ for(const [name,w] of Object.entries(config.gui)){
   const show=f=>bg.src=images[f.split('/').pop()];e.onmouseenter=()=>show(w.hover);e.onmouseleave=()=>show(w.base);
   e.onmousedown=()=>show(w.pressed??w.base);e.onmouseup=()=>show(w.hover);
   if(name==='resetProfile')e.onclick=()=>{for(const id of Object.keys(example))document.getElementById(id).textContent=id==='family'?'Family: —':id==='subspecies'?'Subspecies: —':id==='status'?'Status: Waiting for input':id==='lastResult'?'Last result: —':'—'};
+  if(name==='referenceMode')e.onclick=()=>{const t=e.querySelector('.caption');if(t)t.textContent=t.textContent==='Aggressive'?'Gradual':'Aggressive'};
   place(e,x,y);
  }else if(w.type==='radioGroup'){
   let selected=name==='droneBreedRateModes'?1:name==='mutationChanceModes'?2:0;

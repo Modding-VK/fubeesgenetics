@@ -31,11 +31,18 @@ The Analyzer evaluates Production, Drone Toughness, Drone Breed Rate, Queen Bree
 
 [table]
 [tr][th]Mode[/th][th]Condition[/th][th]After approval[/th][/tr]
-[tr][td]Equal or higher[/td][td]Candidate >= reference[/td][td]The approved gene becomes the new reference[/td][/tr]
-[tr][td]Equal or lower[/td][td]Candidate <= reference[/td][td]The approved gene becomes the new reference[/td][/tr]
+[tr][td]Equal or higher[/td][td]Candidate >= reference[/td][td]Reference moves toward the approved gene (see update style below)[/td][/tr]
+[tr][td]Equal or lower[/td][td]Candidate <= reference[/td][td]Reference moves toward the approved gene (see update style below)[/td][/tr]
 [/table]
 
-All active conditions must pass. References change only after the item reaches Approved.
+Use the button beside Reset Profile to choose how adaptive references update:
+
+[list]
+[*][b]Aggressive[/b] (default) — the approved gene becomes the new reference.
+[*][b]Gradual[/b] — each approved gene moves the reference at most one displayed point toward the queen. Equal displayed values stay put (example: production 30 vs ref 28 becomes 29; mutation 30 vs 30 stays 30).
+[/list]
+
+All active conditions must pass. References change only after the item reaches Approved. The chosen update style is stored on the machine and survives Reset Profile.
 
 [h2]5. Custom modes[/h2]
 
@@ -65,7 +72,7 @@ If either output is occupied, processing pauses before reading Input. The profil
 
 [h2]9. Reset Profile[/h2]
 
-Reset Profile clears the family, subspecies, adaptive references, and last result. It preserves Custom modes, saved targets, machine items, and recovery data.
+Reset Profile clears the family, subspecies, adaptive references, and last result. It preserves Custom modes, saved targets, the Aggressive/Gradual update style, machine items, and recovery data.
 
 [h2]10. Transfer recovery[/h2]
 

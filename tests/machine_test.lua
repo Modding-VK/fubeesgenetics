@@ -84,6 +84,7 @@ local function test(n,f) f();count=count+1;print('PASS '..n) end
 
 test('M1 defaults and real FU transferUtil registration',function()
  fresh();assert(storage.lastResult=='NONE' and storage.operationalStatus=='WAITING_INPUT')
+ assert(storage.referenceMode=='aggressive')
  for _,t in ipairs(traits) do assert(storage.modes[t]=='gte') end
  assert(transferUtil.vars.didInit and transferUtil.vars.inContainers[42] and transferUtil.vars.outContainers[42])
 end)
@@ -411,5 +412,43 @@ test('M52 exact FU display values round-trip through fixed criteria',function()
  assert(small.minRaw==1 and small.maxRaw==1)
  local t=fubeesCriteria.normalize('queenBreedRate','range',35.5,44.5)
  assert(t.minRaw==36 and t.maxRaw==44)
+end)
+test('M53 aggressive copies approved genes; gradual steps one displayed point',function()
+ baseline();assert(storage.referenceMode=='aggressive')
+ local show=fubeesCriteria.display(100,'baseProduction')
+ local candRaw
+ for r=101,1295 do
+  if fubeesCriteria.display(r,'baseProduction')>=show+2 then candRaw=r;break end
+ end
+ assert(candRaw)
+ local expected=fubeesCriteria.stepRaw('baseProduction','gte',100,candRaw)
+ assert(fubeesCriteria.display(expected,'baseProduction')==show+1)
+ tick(bee({baseProduction=candRaw}))
+ assert(storage.references.baseProduction==candRaw and storage.lastResult=='APPROVED')
+ storage.references.baseProduction=100
+ assert(call('toggleReferenceMode').referenceMode=='gradual')
+ tick(bee({baseProduction=candRaw}))
+ assert(storage.references.baseProduction==expected)
+ tick(bee({baseProduction=expected}))
+ assert(storage.references.baseProduction==expected)
+ for _,t in ipairs(traits) do call('setMode',t,'lte') end
+ storage.references.baseProduction=100
+ local lowRaw
+ for r=99,0,-1 do
+  if fubeesCriteria.display(r,'baseProduction')<=show-2 then lowRaw=r;break end
+ end
+ assert(lowRaw)
+ local down=fubeesCriteria.stepRaw('baseProduction','lte',100,lowRaw)
+ assert(fubeesCriteria.display(down,'baseProduction')==show-1)
+ tick(bee({baseProduction=lowRaw}))
+ assert(storage.references.baseProduction==down)
+end)
+test('M54 referenceMode persists across Reset and reload',function()
+ baseline();assert(call('toggleReferenceMode').referenceMode=='gradual')
+ call('resetProfile');assert(storage.referenceMode=='gradual' and not storage.profile)
+ local saved=copy(storage);fresh(saved)
+ assert(storage.referenceMode=='gradual')
+ assert(call('toggleReferenceMode').referenceMode=='aggressive')
+ assert(call('getState').referenceMode=='aggressive')
 end)
 print('Machine: '..count..' test groups passed (engine bindings mocked).')

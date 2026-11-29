@@ -49,3 +49,29 @@ function C.validStored(trait, target)
   local normalized = C.normalize(trait, "range", target.minDisplay, target.maxDisplay)
   return normalized and normalized.minRaw == target.minRaw and normalized.maxRaw == target.maxRaw or false
 end
+
+-- Move an adaptive reference at most one displayed point toward an approved
+-- queen. Equal displayed values stay put; ignore/eq/range callers skip this.
+function C.stepRaw(trait, mode, referenceRaw, candidateRaw)
+  if not C.rawValid(referenceRaw) or not C.rawValid(candidateRaw) then return referenceRaw end
+  if referenceRaw == candidateRaw then return referenceRaw end
+  local refShow, candShow = C.display(referenceRaw, trait), C.display(candidateRaw, trait)
+  local nextShow
+  if mode == "gte" then
+    if candidateRaw < referenceRaw then return referenceRaw end
+    if candShow <= refShow then return math.min(candidateRaw, referenceRaw + 1) end
+    nextShow = math.min(candShow, refShow + 1)
+  elseif mode == "lte" then
+    if candidateRaw > referenceRaw then return referenceRaw end
+    if candShow >= refShow then return math.max(candidateRaw, referenceRaw - 1) end
+    nextShow = math.max(candShow, refShow - 1)
+  else
+    return referenceRaw
+  end
+  local target = C.normalize(trait, "eq", nextShow, nextShow)
+  if not target then
+    if mode == "gte" then return math.min(candidateRaw, referenceRaw + 1) end
+    return math.max(candidateRaw, referenceRaw - 1)
+  end
+  return mode == "gte" and target.minRaw or target.maxRaw
+end

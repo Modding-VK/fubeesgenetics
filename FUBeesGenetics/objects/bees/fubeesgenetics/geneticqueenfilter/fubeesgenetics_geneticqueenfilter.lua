@@ -48,7 +48,8 @@ local function getState()
   end
   local state = {
     initialized = storage.profile ~= nil, profile = copy(storage.profile), traits = {},
-    operationalStatus = storage.operationalStatus, lastResult = storage.lastResult
+    operationalStatus = storage.operationalStatus, lastResult = storage.lastResult,
+    referenceMode = storage.referenceMode
   }
   for _, trait in ipairs(traits) do
     local entry = {mode = storage.modes[trait], customMode = storage.customModes[trait],
@@ -62,7 +63,7 @@ local function getState()
 end
 
 -- Build a proposed result; never change stored references while evaluating.
-local function decide(candidate, profile, references, modes, targets)
+local function decide(candidate, profile, references, modes, targets, referenceMode)
   if not candidate.eligible then
     return REJECTED, reasons[candidate.reason] or "REJECTED_INVALID_ITEM"
   end
@@ -91,8 +92,13 @@ local function decide(candidate, profile, references, modes, targets)
     return APPROVED, "PROFILE_INITIALIZED", copy(candidate.identity), initial
   end
   local references = copy(references)
+  local gradual = referenceMode == "gradual"
   for _, trait in ipairs(traits) do
-    if modes[trait] == "gte" or modes[trait] == "lte" then references[trait] = candidate.genetics[trait].raw end
+    local mode = modes[trait]
+    if mode == "gte" or mode == "lte" then
+      local value = candidate.genetics[trait].raw
+      references[trait] = gradual and fubeesCriteria.stepRaw(trait, mode, references[trait], value) or value
+    end
   end
   return APPROVED, "APPROVED", copy(profile), references
 end
@@ -173,7 +179,8 @@ local function process()
   status("PROCESSING")
   local candidate = fubeesgenetics_beegeneticadapter.read(snapshot)
   local profile, references, modes = copy(storage.profile), copy(storage.references), copy(storage.modes)
-  local destination, result, nextProfile, nextReferences = decide(candidate, profile, references, modes, storage.targets)
+  local destination, result, nextProfile, nextReferences = decide(
+    candidate, profile, references, modes, storage.targets, storage.referenceMode)
 
   local current = fubeesgenetics_beegeneticadapter.normalize(world.containerItemAt(entity.id(), INPUT))
   if not current or not sameItem(snapshot, current) or not outputsEmpty() then
@@ -237,6 +244,7 @@ function init()
     storage.customModes[trait] = custom
   end
   storage.lastResult = storage.lastResult or "NONE"
+  if storage.referenceMode ~= "gradual" then storage.referenceMode = "aggressive" end
   refreshStatus()
   message.setHandler("fubeesgenetics.gqf.getState", function() return getState() end)
   local function response(accepted, err)
@@ -275,6 +283,10 @@ function init()
   end)
   message.setHandler("fubeesgenetics.gqf.resetProfile", function()
     storage.profile, storage.references, storage.lastResult = nil, nil, "NONE"
+    return getState()
+  end)
+  message.setHandler("fubeesgenetics.gqf.toggleReferenceMode", function()
+    storage.referenceMode = storage.referenceMode == "gradual" and "aggressive" or "gradual"
     return getState()
   end)
   transferUtil.loadSelfContainer()

@@ -3,7 +3,8 @@ local traits={'baseProduction','droneToughness','droneBreedRate','queenBreedRate
 local count=0
 local function test(n,f) f();count=count+1;print('PASS '..n) end
 local function state(mode,initialized)
- local s={initialized=initialized~=false,traits={},operationalStatus='WAITING_INPUT',lastResult='NONE'}
+ local s={initialized=initialized~=false,traits={},operationalStatus='WAITING_INPUT',lastResult='NONE',
+  referenceMode='aggressive'}
  if s.initialized then s.profile={family='honey',subtype=1,subspeciesName='Honey Bee'} end
  for _,t in ipairs(traits) do s.traits[t]={mode=mode or 'gte',referenceDisplay=s.initialized and 0 or nil} end
  if s.initialized then s.traits.mutationChance.referenceDisplay=49.92 end
@@ -275,5 +276,15 @@ test('U31 local editor changes add no scripting messages',function()
  local u=boot();u.env.editCriterion('queenBreedRateEdit')
  for i=1,12 do u.env.cycleCustomMode();u.env.editorChanged() end
  assert(#u.requests==1);u.env.cancelCustom();assert(#u.requests==1)
+end)
+test('U32 reference mode toggle updates caption only when the mode changes',function()
+ local u=boot();assert(u.texts.referenceMode=='Aggressive')
+ u.env.toggleReferenceMode()
+ assert(#u.requests==2 and u.requests[2].name=='fubeesgenetics.gqf.toggleReferenceMode')
+ local s=state();s.referenceMode='gradual'
+ u.requests[2]:resolve(s);u.env.update(0);assert(u.texts.referenceMode=='Gradual')
+ local writes=u.textWrites
+ u.env.update(1);u.requests[3]:resolve(s);u.env.update(0)
+ assert(u.texts.referenceMode=='Gradual' and u.textWrites==writes)
 end)
 print('Interface: '..count..' test groups passed (engine bindings mocked).')

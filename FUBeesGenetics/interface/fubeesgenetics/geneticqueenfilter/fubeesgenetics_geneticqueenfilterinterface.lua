@@ -118,6 +118,11 @@ local function render(state)
   end
   setText("status", "Status: " .. (statuses[state.operationalStatus] or "—"))
   setText("lastResult", "Last result: " .. (results[state.lastResult] or "—"))
+  local modeCaption = state.referenceMode == "gradual" and "Gradual" or "Aggressive"
+  if self.referenceModeCaption ~= modeCaption then
+    self.referenceModeCaption = modeCaption
+    widget.setText("referenceMode", modeCaption)
+  end
   self.rendering = false
 end
 
@@ -229,6 +234,11 @@ end
 function resetProfile()
   if not alive() then return end
   command("fubeesgenetics.gqf.resetProfile")
+end
+
+function toggleReferenceMode()
+  if not alive() then return end
+  command("fubeesgenetics.gqf.toggleReferenceMode")
 end
 
 function editCriterion(widgetName, widgetData)

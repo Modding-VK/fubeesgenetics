@@ -15,11 +15,13 @@ até Apply ser confirmado; o editor não pausa inventário ou ITD.
 
 | Modo | Critério | Atualização após aprovação |
 | --- | --- | --- |
-| Equal or higher | Gene >= referência adaptativa | Assume o gene aprovado |
-| Equal or lower | Gene <= referência adaptativa | Assume o gene aprovado |
+| Equal or higher | Gene >= referência adaptativa | **Aggressive:** assume o gene aprovado. **Gradual:** sobe no máximo 1 ponto exibido na direção da rainha |
+| Equal or lower | Gene <= referência adaptativa | **Aggressive:** assume o gene aprovado. **Gradual:** desce no máximo 1 ponto exibido na direção da rainha |
 | Indifferent | Atributo não participa da seleção | Referência congelada |
 | Equal | Gene corresponde ao alvo exato configurado | Alvo e referência adaptativa permanecem fixos |
 | Within range | Mínimo <= gene <= máximo | Limites e referência adaptativa permanecem fixos |
+
+O botão ao lado de **Reset Profile** alterna `storage.referenceMode` entre `aggressive` (padrão) e `gradual`. O modo persiste na máquina e sobrevive a Reset; a UI só redesenha o rótulo ao mudar o estado (sem polling extra).
 
 No editor, o botão de modo alterna **Indifferent → Equal → Within range**.
 Equal usa o campo Value. Within range usa Minimum e Maximum. Na primeira

@@ -154,7 +154,12 @@ def check_assets(root, fu_root, native_root):
         assert sum(bool(b.get('selected')) for b in group['buttons']) == 1
     for w in gui.values():
         if isinstance(w,dict) and w.get('type')=='button': assert 'press' not in w and 'pressed' in w
-    assert set(ui['scriptWidgetCallbacks'])=={'modeChanged','resetProfile','editCriterion','cycleCustomMode','editorChanged','applyCustom','cancelCustom'}
+    assert set(ui['scriptWidgetCallbacks'])=={
+        'modeChanged','resetProfile','toggleReferenceMode','editCriterion',
+        'cycleCustomMode','editorChanged','applyCustom','cancelCustom'}
+    assert ui['gui']['referenceMode']['callback']=='toggleReferenceMode'
+    assert ui['gui']['referenceMode']['position']==[80,266]
+    assert ui['gui']['resetProfile']['position']==[184,266]
     assert gui['ignoreHeader']['value']=='Custom'
     assert all(gui[t+'Edit']['callback']=='editCriterion' for t in ['baseProduction','droneToughness','droneBreedRate','queenBreedRate','queenLifespan','mutationChance'])
     assert gui['editorMin']['type']==gui['editorMax']['type']=='textbox'
@@ -210,7 +215,7 @@ def check_assets(root, fu_root, native_root):
         'gte':'Accept if candidate value is equal to or greater than the reference.',
         'lte':'Accept if candidate value is equal to or lower than the reference.',
         'ignore':'Custom criterion: Indifferent, Equal or Within range. Use + to configure.',
-        'reference':'Adaptive reference, fixed target (=) or fixed interval (min..max).'}
+        'reference':'Adaptive reference, fixed target (=) or fixed interval (min..max). Aggressive copies the approved gene; Gradual moves at most one displayed point toward it.'}
     assert len(ui['helpRegions'])==28
     for region in ui['helpRegions']:
         assert region['key'] in ui['helpTexts']
