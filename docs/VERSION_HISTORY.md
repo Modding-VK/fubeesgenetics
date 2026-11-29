@@ -1,5 +1,7 @@
 ## 3.0.4-dev
 
+Swarm Assembler: own world sprite and inventory icon (`swarmassembler.png` 40×32, `swarmassemblericon.png` 20×20); object/`dualImage` and animation shell no longer reuse Hybridizer art. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+
 Bee swarm body: drop `foundTargetActions` `action-animate`/`animationTime` (froze after ~4 frames on spawn and in the radial portrait). Keep looping `idle` and flip the `aggro` global tag only while hostile.
 
 Genetic Queen Filter: toggle beside Reset Profile switches adaptive reference updates between **aggressive** (copy approved gene) and **gradual** (±1 displayed point toward the queen). Mode persisted in `storage.referenceMode`; UI caption updates only on change. See [GQF_REFERENCE_MODE.md](GQF_REFERENCE_MODE.md).

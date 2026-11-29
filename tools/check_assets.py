@@ -98,7 +98,15 @@ def check_assets(root, fu_root, native_root):
     assert swarm_object['autoCloseCooldown'] == 3600
     assert all(d.get('autoCloseCooldown') == 3600 for _, d in objects if d.get('objectType') == 'container')
     assert swarm_grids == {'itemGrid': (0, [4, 1]), 'itemGrid2': (4, [2, 1]), 'outputItemGrid': (6, [1, 1])}
+    swarm_orientation, = swarm_object['orientations']
+    assert swarm_object['inventoryIcon'] == 'swarmassemblericon.png'
+    assert swarm_orientation['dualImage'] == 'swarmassembler.png'
+    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(5) for y in range(4)}
+    swarm_dir = mod / 'objects/bees/fubeesgenetics/swarmassembler'
+    assert png_size(swarm_dir / 'swarmassembler.png') == (40, 32)
+    assert png_size(swarm_dir / 'swarmassemblericon.png') == (20, 20)
     swarm_art = docs[mod / swarm_object['animation'].lstrip('/')]['animatedParts']['parts']
+    assert swarm_art['shell']['properties']['image'] == '/objects/bees/fubeesgenetics/swarmassembler/swarmassembler.png'
     assert all(swarm_art[part]['properties']['fullbright']
                for part in ['queenGlow', 'ledGlow', 'droneGlow1', 'droneGlow2', 'droneGlow3'])
 

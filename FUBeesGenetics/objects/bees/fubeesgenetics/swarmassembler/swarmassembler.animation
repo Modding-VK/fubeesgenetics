@@ -80,7 +80,7 @@
     "parts": {
       "shell": {
         "properties": {
-          "image": "/objects/bees/fubeesgenetics/hybridizer/hybridizer.png",
+          "image": "/objects/bees/fubeesgenetics/swarmassembler/swarmassembler.png",
           "centered": false
         }
       },

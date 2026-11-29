@@ -103,13 +103,15 @@ quando o temporizador vence. Se a tentativa for bloqueada, o pet espera
 1 segundo para tentar de novo. O dano real e a leitura visual da rajada
 ainda precisam de teste no OpenStarbound.
 
-## Arte provisória e scripting
+## Arte do objeto e scripting
 
-O protótipo monta o corpo e as molduras a partir dos assets do Hybridizer e
-do Analyzer, com os símbolos FU de Queen e Drone por baixo dos slots. O
-sprite mostra a Queen em um hexágono maior com aro dourado, o medidor
-vertical de três hexágonos e o LED de prontidão. As partes ativas usam
-FullBright. A arte exclusiva da máquina fica para uma revisão posterior.
+Carcaça e ícone próprios: `swarmassembler.png` (40×32 RGBA) e
+`swarmassemblericon.png` (20×20). Frente + faixa lateral direita; base e
+quatro pés na mesma linha horizontal; câmara-cápsula âmbar no centro,
+baía da Queen à esquerda e banco de três hexágonos de drones à direita.
+`dualImage` / shell do animator apontam para esses PNGs (não mais o
+Hybridizer). Overlays de estado (Queen/drones/LED/pod) continuam
+declarativos com FullBright e ícones recoloridos; sem scripting decorativo.
 
 A estação tem um callback de mundo por cerca de um segundo com sete
 leituras de slot por atualização normal. Mantém o cache limitado a quatro
