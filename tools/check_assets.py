@@ -406,7 +406,10 @@ def check_assets(root, fu_root, native_root):
         'name': 'fubeesgenetics_swarm',
         'category': 'fubeesgenetics_swarm',
         'type': 'body',
-        'frames': {'body': 'swarm.png'},
+        # Absolute path to the local sheet: relative "swarm.png" via <partImage>
+        # resolved empty in-game on PAK 0a588b3 (particles only). Absolute keeps
+        # selectedParts/portrait tags pointed at the same 8×4 sheet.
+        'frames': {'body': '/monsters/fubeesgenetics/swarm/swarm.png'},
     }
     swarm_png = swarm_dir / 'swarm.png'
     assert png_size(swarm_png) == (192, 96)
@@ -420,8 +423,15 @@ def check_assets(root, fu_root, native_root):
     assert swarm_frames['names'][0] == [f'idle.{i}' for i in range(1, 9)]
     swarm_anim = docs[swarm_dir / 'swarm.animation']
     body_idle = swarm_anim['animatedParts']['parts']['body']['partStates']['body']['idle']['properties']['image']
-    assert body_idle == '<partImage>:<aggro>idle.<frame>'
+    # Hardcoded absolute sheet (not <partImage>): video 15-16-58 showed particles
+    # only with partImage+relative monsterpart. Local swarm.frames still cycles.
+    assert body_idle == '/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>'
     assert all(state.get('loop') for state in swarm_anim['animatedParts']['stateTypes']['body']['states'].values())
+    for state_name, expected in (
+        ('aggro', 'aggro'), ('fire', 'fire'), ('fire2', 'fire2'),
+    ):
+        image = swarm_anim['animatedParts']['parts']['body']['partStates']['body'][state_name]['properties']['image']
+        assert image == f'/monsters/fubeesgenetics/swarm/swarm.png:{expected}.<frame>', (state_name, image)
     # action-animate → aggro with animationTime one-shots ~4 frames then freezes the body
     # (and radial portrait) on the last frame. Keep the looping idle state; flip the
     # <aggro> tag while hostile so the same 8-frame cycle continues on the aggro row.

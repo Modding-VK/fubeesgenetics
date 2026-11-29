@@ -52,14 +52,16 @@ velocidade e Queen Breed Rate a regeneração.
 A Filled Capture Pod guarda parâmetros resolvidos do monstro. O controlador
 de voo, seguimento, contato e recolhimento vem do Starbound e do FU.
 A animação do corpo copia o Nanobot Swarm só no nível de sprite: mesma grade
-8×4 (`idle`/`fire`/`aggro`/`fire2`), tags `<partImage>:<aggro>idle.<frame>` e
-partículas `hoverbikedownthrust`. A folha local `swarm.png` + `swarm.frames` é **cópia binária** da folha FU
-`nanoswarm` (pin e hash blob em `tools/upstream.json`), inclusive o chunk
-`tRNS` no índice 0. `body.monsterpart` é relativo na categoria
-`fubeesgenetics_swarm`. A cápsula grava `selectedParts`, `colorSwap`
-(`7a7a7a` → cor da espécie) e `capturable=true`. Não se portam projéteis
-`hiveswarm`, IA nem movimento do Nanobot. Crédito da folha: equipe FU
-(CC BY 4.0).
+8×4 (`idle`/`fire`/`aggro`/`fire2`), path absoluto
+`/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>` (não
+`<partImage>`) e partículas `hoverbikedownthrust`. A folha local `swarm.png` +
+`swarm.frames` é **cópia binária** da folha FU `nanoswarm` (pin e hash blob em
+`tools/upstream.json`), inclusive o chunk `tRNS` no índice 0.
+`body.monsterpart` aponta o mesmo path absoluto na categoria
+`fubeesgenetics_swarm` (para tags de `selectedParts`/retrato). A cápsula grava
+`selectedParts`, `colorSwap` (`7a7a7a` → cor da espécie) e `capturable=true`.
+Não se portam projéteis `hiveswarm`, IA nem movimento do Nanobot. Crédito da
+folha: equipe FU (CC BY 4.0).
 
 O Nanobot dispara projéteis `hiveswarm` a cada 0,1 s (nuvem visual/dano
 elétrico). As bee swarms **não** copiam essa cadência: viola
@@ -84,6 +86,13 @@ gigante do FU.
   mundo). Correção: `foundTargetActions` vazio; o estado `idle` continua em
   `loop`; `concurrentHostileActions` só liga a tag `aggro` (folha
   `aggroidle`→`aggro`) sem sair do ciclo. Sem projéteis `hiveswarm`.
+- PAK `0a588b3` + vídeo 15-16-58: **sem freeze do cliente**; corpo ausente
+  (só `hoverbikedownthrust` / disperse e depois volley de ferrões).
+  `<partImage>` + monsterpart relativo não pintava a folha no pet
+  encapsulado. Correção: path absoluto da folha local na `.animation` (como
+  `6539445`, mas apontando `swarm.png`/`swarm.frames` próprios) e o mesmo
+  path absoluto no `body.monsterpart`. O “Dispersing … stamen” do vídeo é
+  texto flutuante no spawn; não há string correspondente neste mod.
 
 ### Disparo de ferrão
 

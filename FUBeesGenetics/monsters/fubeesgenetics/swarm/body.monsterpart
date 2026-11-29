@@ -3,6 +3,6 @@
   "category": "fubeesgenetics_swarm",
   "type": "body",
   "frames": {
-    "body": "swarm.png"
+    "body": "/monsters/fubeesgenetics/swarm/swarm.png"
   }
 }

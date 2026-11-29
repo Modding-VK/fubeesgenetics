@@ -93,7 +93,7 @@ function M.buildPod(result)
   for _, vertex in ipairs(hit) do
     vertex[1], vertex[2] = vertex[1] * result.scale, vertex[2] * result.scale
   end
-  -- Local Nanobot-equivalent sheet (swarm.png + swarm.frames) via selectedParts.
+  -- Body sheet is hardcoded in swarm.animation; selectedParts keeps capturable tags.
   local parameters = {
     seed = result.tier, aggressive = true, shortdescription = name, scale = result.scale,
     capturable = true,

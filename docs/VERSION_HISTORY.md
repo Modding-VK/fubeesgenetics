@@ -1,12 +1,14 @@
 ## 3.0.4-dev
 
+Bee swarm pets: hardcode `/monsters/fubeesgenetics/swarm/swarm.png` in `swarm.animation` (and absolute path in `body.monsterpart`) so the 8×4 body sheet draws on deploy; PAK `0a588b3` with `<partImage>`+relative part showed particles only (video 15-16-58). Keep looping idle / aggro tag; no Nanobot combat port.
+
 Swarm Assembler: own world sprite and inventory icon (`swarmassembler.png` 40×32, `swarmassemblericon.png` 20×20); object/`dualImage` and animation shell no longer reuse Hybridizer art. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
 
 Bee swarm body: drop `foundTargetActions` `action-animate`/`animationTime` (froze after ~4 frames on spawn and in the radial portrait). Keep looping `idle` and flip the `aggro` global tag only while hostile.
 
 Genetic Queen Filter: toggle beside Reset Profile switches adaptive reference updates between **aggressive** (copy approved gene) and **gradual** (±1 displayed point toward the queen). Mode persisted in `storage.referenceMode`; UI caption updates only on change. See [GQF_REFERENCE_MODE.md](GQF_REFERENCE_MODE.md).
 
-Bee swarm pets: ship local Nanobot-equivalent `swarm.png`/`swarm.frames` with relative `body.monsterpart` and `<partImage>` tags so the 8-frame idle cycle runs (fixes single-frame body since spawn). No Nanobot combat port. Replace 301128e’s reencoded sheet (dropped `tRNS` → opaque white box) with a binary copy of pinned FU `nanoswarm.png`.
+Bee swarm pets: ship local Nanobot-equivalent `swarm.png`/`swarm.frames` (binary copy of pinned FU `nanoswarm.png` with `tRNS`). Earlier relative `<partImage>` path did not paint the body on encapsulated pets.
 
 Swarm Assembler encapsulation cycle reduced from 60 s to 15 s (`duration` only; `scriptDelta` unchanged).
 
