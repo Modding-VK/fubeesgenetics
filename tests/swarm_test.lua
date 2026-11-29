@@ -110,7 +110,7 @@ assert(pet.config.parameters.scale == 1.3 and pet.config.parameters.touchDamage.
 assert(pet.config.parameters.genome == nil and pet.genome == nil)
 assert(pet.config.parameters.statusSettings.stats.healthRegen.baseValue == large.regen)
 assert(pet.config.parameters.capturable == true)
-assert(pet.config.parameters.selectedParts.body == "fubeesgenetics_swarm")
+assert(pet.config.parameters.selectedParts.body == "nanoswarm")
 assert(pet.config.parameters.colorSwap["7a7a7a"] == large.color)
 e.update(1)
 assert(slots[6] == pod)

@@ -1,8 +1,0 @@
-{
-  "name": "fubeesgenetics_swarm",
-  "category": "fubeesgenetics_swarm",
-  "type": "body",
-  "frames": {
-    "body": "/monsters/flyers/nanoswarm/nanoswarm.png"
-  }
-}

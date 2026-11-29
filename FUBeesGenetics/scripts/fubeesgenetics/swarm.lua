@@ -93,11 +93,11 @@ function M.buildPod(result)
   for _, vertex in ipairs(hit) do
     vertex[1], vertex[2] = vertex[1] * result.scale, vertex[2] * result.scale
   end
-  -- selectedParts + capturable mirror Nanobot Swarm so recall/respawn keeps partImage.
+  -- Use FU nanoswarm body part (relative frames) + capturable like Nanobot pets.
   local parameters = {
     seed = result.tier, aggressive = true, shortdescription = name, scale = result.scale,
     capturable = true,
-    selectedParts = {body = "fubeesgenetics_swarm"},
+    selectedParts = {body = "nanoswarm"},
     colorSwap = {["7a7a7a"] = result.color},
     movementSettings = {flySpeed = result.speed},
     behaviorConfig = {

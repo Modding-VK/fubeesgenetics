@@ -4,7 +4,7 @@
   "description": "A capsule-bound colony of Frackin' Universe bees.",
   "reversed": true,
   "categories": [
-    "fubeesgenetics_swarm"
+    "nanoswarm"
   ],
   "parts": [
     "body"
@@ -15,7 +15,7 @@
       "/monsters/fubeesgenetics/swarm/swarm.lua"
     ],
     "selectedParts": {
-      "body": "fubeesgenetics_swarm"
+      "body": "nanoswarm"
     },
     "colorSwap": {
       "7a7a7a": "ffae45"

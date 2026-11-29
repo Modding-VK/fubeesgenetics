@@ -112,59 +112,59 @@
           "body": {
             "idle": {
               "properties": {
-                "image": "<partImage>:<aggro>idle.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:<aggro>idle.<frame>"
               }
             },
             "charge": {
               "properties": {
-                "image": "<partImage>:<aggro>idle.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:<aggro>idle.<frame>"
               }
             },
             "swoop": {
               "properties": {
-                "image": "<partImage>:<aggro>idle.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:<aggro>idle.<frame>"
               }
             },
             "swoopwindup": {
               "properties": {
-                "image": "<partImage>:<aggro>idle.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:<aggro>idle.<frame>"
               }
             },
             "swoopwinddown": {
               "properties": {
-                "image": "<partImage>:<aggro>idle.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:<aggro>idle.<frame>"
               }
             },
             "fly": {
               "properties": {
-                "image": "<partImage>:<aggro>idle.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:<aggro>idle.<frame>"
               }
             },
             "aggroidle": {
               "properties": {
-                "image": "<partImage>:aggro.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:aggro.<frame>"
               }
             },
             "aggro": {
               "properties": {
-                "image": "<partImage>:aggro.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:aggro.<frame>"
               }
             },
             "fire2": {
               "properties": {
-                "image": "<partImage>:fire2.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:fire2.<frame>"
               }
             },
             "fire": {
               "properties": {
-                "image": "<partImage>:fire.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:fire.<frame>"
               }
             }
           },
           "damage": {
             "stunned": {
               "properties": {
-                "image": "<partImage>:hurt.<frame>"
+                "image": "/monsters/flyers/nanoswarm/nanoswarm.png:hurt.<frame>"
               }
             }
           }
