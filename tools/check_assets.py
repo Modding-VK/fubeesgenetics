@@ -107,8 +107,18 @@ def check_assets(root, fu_root, native_root):
     assert png_size(swarm_dir / 'swarmassemblericon.png') == (20, 20)
     swarm_art = docs[mod / swarm_object['animation'].lstrip('/')]['animatedParts']['parts']
     assert swarm_art['shell']['properties']['image'] == '/objects/bees/fubeesgenetics/swarmassembler/swarmassembler.png'
-    assert all(swarm_art[part]['properties']['fullbright']
-               for part in ['queenGlow', 'ledGlow', 'droneGlow1', 'droneGlow2', 'droneGlow3'])
+    # Own world PNG already paints queen bay / capsule / drone shelves. Legacy
+    # Hybridizer-icon queen* and drone* overlays drew on top of that art
+    # (dark hooks on the amber capsule + floating cells). Keep only shell +
+    # small status overlays outside those bays.
+    assert set(swarm_art) == {'shell', 'ledGlow', 'podDisplay', 'chipGlow', 'outputDisplay'}
+    assert swarm_art['shell']['properties'].get('zLevel', 0) == 0
+    assert all(swarm_art[part]['properties']['zLevel'] >= 1
+               for part in ('ledGlow', 'podDisplay', 'chipGlow', 'outputDisplay'))
+    assert swarm_art['ledGlow']['properties']['fullbright'] is True
+    assert swarm_art['chipGlow']['properties']['fullbright'] is True
+    assert not {'queenRim', 'queenCell', 'queenGlow', 'droneCell1', 'droneGlow1',
+                'droneCell2', 'droneGlow2', 'droneCell3', 'droneGlow3'} & set(swarm_art)
 
     orientation, = obj['orientations']
     assert obj['printable'] is False and orientation['anchors'] == ['bottom']

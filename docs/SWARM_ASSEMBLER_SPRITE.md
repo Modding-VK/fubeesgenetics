@@ -26,4 +26,7 @@
   prévias 4× em `/opt/cursor/artifacts/swarmassembler/`
 - Inspeção: `pngcheck`/`identify`, bbox, pés alinhados
 - Conferência no OpenStarbound ainda pendente (PAK só via Action)
-- SCRIPTING_PERFORMANCE: só assets estáticos + overlays já existentes
+- SCRIPTING_PERFORMANCE: só assets estáticos; LED/pod/chip/output como
+  overlays pequenos. Sem queen*/drone* do Hybridizer — a folha já pinta as
+  baías; esses overlays cobriam a cápsula âmbar (hooks escuros / células
+  flutuantes). `shell` em zLevel 0; status em zLevel ≥ 1.
