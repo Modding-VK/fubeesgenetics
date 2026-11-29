@@ -88,8 +88,8 @@
       "queenGlow": {
         "properties": {
           "offset": [
-            0.4,
-            3.55
+            1.938,
+            4.438
           ],
           "centered": false,
           "fullbright": true,
@@ -108,8 +108,8 @@
       "droneGlow1": {
         "properties": {
           "offset": [
-            4.45,
-            2.45
+            0.75,
+            2.375
           ],
           "centered": false,
           "fullbright": true,
@@ -138,8 +138,8 @@
       "droneGlow2": {
         "properties": {
           "offset": [
-            4.45,
-            3.95
+            2.25,
+            2.375
           ],
           "centered": false,
           "fullbright": true,
@@ -163,8 +163,8 @@
       "droneGlow3": {
         "properties": {
           "offset": [
-            4.45,
-            5.45
+            3.75,
+            2.375
           ],
           "centered": false,
           "fullbright": true,
@@ -183,8 +183,8 @@
       "ledGlow": {
         "properties": {
           "offset": [
-            0.5,
-            0.95
+            0.125,
+            1.375
           ],
           "centered": false,
           "fullbright": true,
@@ -208,8 +208,8 @@
       "podDisplay": {
         "properties": {
           "offset": [
-            1.75,
-            0.95
+            1.0,
+            1.0
           ],
           "centered": false,
           "fullbright": false,
@@ -228,8 +228,8 @@
       "chipGlow": {
         "properties": {
           "offset": [
-            0.7,
-            6.35
+            5.562,
+            5.688
           ],
           "centered": false,
           "fullbright": true,
@@ -248,8 +248,8 @@
       "outputDisplay": {
         "properties": {
           "offset": [
-            3.85,
-            0.95
+            3.25,
+            1.0
           ],
           "centered": false,
           "fullbright": false,

@@ -4,52 +4,68 @@
 
 - Nome público / ID: Swarm Assembler / `fubeesgenetics_swarmassembler`
 - Processo: Queen + drones + chip + Capture Pod → cápsula com enxame
-- Reconhecer: **torre de pressão** com tubo de mel/âmbar dominante (linguagem
-  Apex Pod), **alcovas hexagonais** da Queen + coluna de 3 hex de drones,
-  plinto com **nicho/janela do Capture Pod** + doca de saída
-- Família: aço do Analyzer + âmbar FU (Bee Station/Refuge); **não** gabinete
-  Hybridizer de 3 colunas
-- Silhueta dominante: cilindro vertical de encapsulação (“Honey Press Tower”),
-  alto mas com proporções coerentes vs Analyzer / Apex Pod / Auto Refugee
+- Reconhecer: **prensa de favo** (Hex Press). A face mostra um hexágono
+  grande da Queen sobre três hexágonos de drones. Embaixo, a boca da
+  fornalha guarda o Capture Pod e a saída
+- Família: aço do Analyzer + latão da Bee Station; veio de âmbar na
+  lateral, no tom do FU. **Não** gabinete Hybridizer de 3 colunas e
+  **não** tubo vertical de mel
+- Silhueta dominante: bloco de prensa, frente larga e lateral direita,
+  mais alto que o Analyzer e mais baixo que o Auto Refugee
 
 ## Geometria
 
 - Ângulo: frente + lateral direita; sem face superior/inferior
-- Base e pés: arestas inferiores horizontais; quatro pés na mesma linha
-- Canvas: **56×64** (alto, balanceado vs Auto Refugee 64×80); ícone 20×20
-- Ocupação: `spaces` **7×8**, `imagePosition` [0,0], `anchors` bottom
-- Queen: hatch hex flat-top na asa esquerda; drones: 3 hex stacked à direita
-- Capture Pod: janela retangular brass no plinto (overlay `podDisplay` @ 0.5)
+- O topo é só a linha de luz da borda, na mesma altura na frente e na
+  lateral. Não há tampo
+- Base e pés: aresta inferior do corpo horizontal na passagem da
+  lateral; quatro pés (dois na frente, dois na lateral) na mesma linha
+- Canvas: **56×56**; ícone 20×20
+- Ocupação: `spaces` **7×7**, `imagePosition` [0,0], `anchors` bottom
+- Queen: hex flat-top no centro da face (topo e base planos, lados
+  verticais, ombros de 1 px por linha)
+- Drones: três hex flat-top na fileira de baixo da face
+- Capture Pod: janela brass à esquerda da boca; saída à direita.
+  `podDisplay` usa `capturepod.png?scalenearest=0.5`
+- Chip: tela ciano quadrada na lateral (linguagem do Analyzer)
 
 ## Referências permitidas (arte)
 
 **Proibido** usar a textura própria / tip anterior do Swarm Assembler como
-referência de estilo. Só:
+referência de estilo. A comparação original/proposta serve só para revisão.
 
 | Fonte | Asset | Lição |
 | --- | --- | --- |
-| Vanilla | Apex Pod, Pixel Compressor, Furnace III, Terramart | Cápsula alta; chassis industrial |
-| FU | Apiary, Bee Station, Bee Refuge | Âmbar/mel; peça dominante |
-| Este mod | Analyzer, Hybridizer (contraste), Auto Refugee | Aço Analyzer; altura de referência; evitar layout Hybridizer |
+| Vanilla | Apex Pod, Pixel Compressor, Furnace III | Cápsula, prensa, boca |
+| FU | Apiary, Bee Station, Bee Refuge | Âmbar/latão |
+| Este mod | Analyzer, Hybridizer (contraste), Auto Refugee | Aço e escala; evitar o layout do Hybridizer |
 
-Prancha: store `media/swarmassembler/reference-board-external-3x.png`,
-`proportions-analyzer-apexpod-refugee-assembler-3x.png` e
-`media/swarmassembler/refs/` (sem PNG do Assembler antigo).
-Medidas: [SPRITE_SOURCES](SPRITE_SOURCES.md). Tools:
-store `docs/assembler-art-tooling.md`.
+Pranchas: store `media/swarmassembler/proposal-hex-press-56x56-4x.png`,
+`detail-hexpress-*.png`, `armed-hex-press-56x56-4x.png`,
+`original-vs-hex-press-4x.png`, `proportions-hex-press-3x.png`.
+Medidas: [SPRITE_SOURCES](SPRITE_SOURCES.md).
+
+## Materiais
+
+- Aço Analyzer: `(24,28,34)`, `(56,70,86)`, `(74,90,110)`, `(102,117,140)`, `(165,176,194)`
+- Lateral recuada: `(18,22,28)`–`(82,98,119)`
+- Latão Bee Station: `(120,86,0)`, `(160,114,0)`, `(214,155,0)`, `(255,210,64)`
+- Alfa só 0 ou 255
 
 ## Estados e overlays
 
 | Estado | Partes |
 | --- | --- |
-| Queen | `queenGlow` (hex alcove) |
-| Gauge 0–3 | `droneGlow1`–`3` (baixo→cima, hex) |
-| LED / pod / chip / output | `ledGlow`, `podDisplay` (Capture Pod 0.5), `chipGlow`, `outputDisplay` |
+| Queen | `queenGlow` no hex da face |
+| Gauge 0–3 | `droneGlow1`–`3` da esquerda para a direita |
+| LED / pod / chip / output | `ledGlow`, `podDisplay`, `chipGlow`, `outputDisplay` |
 
 - `shell` zLevel 0; overlays zLevel ≥ 1
 - Sem `queenRim` / `queenCell` / `droneCell*`
+- O lua não anima decoração. Só chama `setAnimationState` quando o valor muda. Sem polling novo
 
 ## Entrega
 
-- Método: Pillow + PixelForge (`quality_audit`); RGBA 0/255; 4 tons/material
+- Método: Pillow, RGBA 0/255, hex desenhado linha a linha sem buracos
+- Conferência estática: larguras do hex, quatro pés na linha y=55, topo vazio acima de y=4
 - Conferência OpenStarbound pendente (PAK só via Action)

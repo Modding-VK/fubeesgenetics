@@ -1,5 +1,7 @@
 ## 3.0.4-dev
 
+Swarm Assembler: new Hex Press world sprite `56×56` / `spaces` 7×7. Honeycomb face (queen hex over three drone hexes), furnace-mouth Capture Pod bay, Analyzer steel + Bee Station brass, right side with amber vein. External refs only. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+
 Swarm Assembler: Focus Racing pass — canvas `56×64` / `spaces` 7×8 with coherent proportions vs Analyzer/Apex Pod/Auto Refugee; flat-top hexagonal queen/drone alcoves; Capture Pod plinth niche + `podDisplay` @ `scalenearest=0.5`. External refs only. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
 
 Swarm Assembler: redesign Honey Press Tower `64×80` from external refs only (vanilla/FU/other mod machines — never the Assembler's own prior texture). See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
