@@ -88,8 +88,8 @@
       "queenGlow": {
         "properties": {
           "offset": [
-            0.45,
-            4.5
+            0.4,
+            3.55
           ],
           "centered": false,
           "fullbright": true,
@@ -108,8 +108,8 @@
       "droneGlow1": {
         "properties": {
           "offset": [
-            5.1,
-            3.1
+            4.45,
+            2.45
           ],
           "centered": false,
           "fullbright": true,
@@ -138,8 +138,8 @@
       "droneGlow2": {
         "properties": {
           "offset": [
-            5.1,
-            4.85
+            4.45,
+            3.95
           ],
           "centered": false,
           "fullbright": true,
@@ -163,8 +163,8 @@
       "droneGlow3": {
         "properties": {
           "offset": [
-            5.1,
-            6.6
+            4.45,
+            5.45
           ],
           "centered": false,
           "fullbright": true,
@@ -183,8 +183,8 @@
       "ledGlow": {
         "properties": {
           "offset": [
-            1.05,
-            1.0
+            0.5,
+            0.95
           ],
           "centered": false,
           "fullbright": true,
@@ -208,8 +208,8 @@
       "podDisplay": {
         "properties": {
           "offset": [
-            1.7,
-            0.85
+            1.75,
+            0.95
           ],
           "centered": false,
           "fullbright": false,
@@ -219,7 +219,7 @@
           "pod": {
             "on": {
               "properties": {
-                "image": "/items/throwables/capturepod.png?scalenearest=0.35"
+                "image": "/items/throwables/capturepod.png?scalenearest=0.5"
               }
             }
           }
@@ -228,8 +228,8 @@
       "chipGlow": {
         "properties": {
           "offset": [
-            1.95,
-            7.85
+            0.7,
+            6.35
           ],
           "centered": false,
           "fullbright": true,
@@ -248,8 +248,8 @@
       "outputDisplay": {
         "properties": {
           "offset": [
-            4.7,
-            0.85
+            3.85,
+            0.95
           ],
           "centered": false,
           "fullbright": false,
@@ -259,7 +259,7 @@
           "output": {
             "on": {
               "properties": {
-                "image": "/items/active/unsorted/filledcapturepod/filledcapturepodicon.png?scalenearest=0.35"
+                "image": "/items/active/unsorted/filledcapturepod/filledcapturepodicon.png?scalenearest=0.5"
               }
             }
           }

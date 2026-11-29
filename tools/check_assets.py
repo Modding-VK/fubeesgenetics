@@ -101,15 +101,17 @@ def check_assets(root, fu_root, native_root):
     swarm_orientation, = swarm_object['orientations']
     assert swarm_object['inventoryIcon'] == 'swarmassemblericon.png'
     assert swarm_orientation['dualImage'] == 'swarmassembler.png'
-    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(8) for y in range(10)}
+    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(7) for y in range(8)}
     swarm_dir = mod / 'objects/bees/fubeesgenetics/swarmassembler'
-    assert png_size(swarm_dir / 'swarmassembler.png') == (64, 80)
+    assert png_size(swarm_dir / 'swarmassembler.png') == (56, 64)
     assert png_size(swarm_dir / 'swarmassemblericon.png') == (20, 20)
     swarm_art = docs[mod / swarm_object['animation'].lstrip('/')]['animatedParts']['parts']
     assert swarm_art['shell']['properties']['image'] == '/objects/bees/fubeesgenetics/swarmassembler/swarmassembler.png'
-    # Base 48x40 paints empty queen/drone bays + amber capsule. State overlays
-    # (queenGlow, droneGlow1-3, led/pod/chip/output) fill those recesses only —
+    # Base 56x64 paints hexagonal queen/drone alcoves + Capture Pod bay. State
+    # overlays (queenGlow, droneGlow1-3, led/pod/chip/output) fill recesses only —
     # no queenRim/queenCell/droneCell Hybridizer frames that covered the capsule.
+    assert 'capturepod.png' in swarm_art['podDisplay']['partStates']['pod']['on']['properties']['image']
+    assert 'scalenearest=0.5' in swarm_art['podDisplay']['partStates']['pod']['on']['properties']['image']
     expected = {'shell', 'queenGlow', 'droneGlow1', 'droneGlow2', 'droneGlow3',
                 'ledGlow', 'podDisplay', 'chipGlow', 'outputDisplay'}
     assert set(swarm_art) == expected

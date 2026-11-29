@@ -1,5 +1,7 @@
 ## 3.0.4-dev
 
+Swarm Assembler: Focus Racing pass — canvas `56×64` / `spaces` 7×8 with coherent proportions vs Analyzer/Apex Pod/Auto Refugee; flat-top hexagonal queen/drone alcoves; Capture Pod plinth niche + `podDisplay` @ `scalenearest=0.5`. External refs only. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+
 Swarm Assembler: redesign Honey Press Tower `64×80` from external refs only (vanilla/FU/other mod machines — never the Assembler's own prior texture). See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
 
 Swarm Assembler: refine Cradle `64×72` with Starbound 4-shade / Analyzer steel + Apex-pod capsule-in-frame language (refs in project media); tooling flow documented for pixel-art-tools. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
