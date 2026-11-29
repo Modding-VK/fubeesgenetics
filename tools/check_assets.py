@@ -160,6 +160,8 @@ def check_assets(root, fu_root, native_root):
     native_sizes.update({name+'.png':(24,24) for name in ['approvedslot','inputslot','rejectedslot']})
     native_sizes.update({name+'.png':(18,18) for name in ['radio','radiohover','radiochecked','radiocheckedhover']})
     native_sizes.update({name+'.png':(100,20) for name in ['reset','resethover','resetpress']})
+    native_sizes.update({name+'.png':(56,14) for name in ['profiletoggle','profiletogglehover','profiletogglepress']})
+    native_sizes.update({name+'.png':(68,14) for name in ['profilereset','profileresethover','profileresetpress']})
     for name,size in native_sizes.items(): assert png_size(ui_dir/name) == size
     passed('S3 PNG CRC and decompressed image sizes')
     def refs(value):
@@ -200,8 +202,10 @@ def check_assets(root, fu_root, native_root):
         'modeChanged','resetProfile','toggleReferenceMode','editCriterion',
         'cycleCustomMode','editorChanged','applyCustom','cancelCustom'}
     assert ui['gui']['referenceMode']['callback']=='toggleReferenceMode'
-    assert ui['gui']['referenceMode']['position']==[80,266]
-    assert ui['gui']['resetProfile']['position']==[184,266]
+    assert ui['gui']['referenceMode']['position']==[162,270]
+    assert ui['gui']['resetProfile']['position']==[220,270]
+    assert png_size(mod/ui['gui']['referenceMode']['base'].lstrip('/'))==(56,14)
+    assert png_size(mod/ui['gui']['resetProfile']['base'].lstrip('/'))==(68,14)
     assert gui['ignoreHeader']['value']=='Custom'
     assert all(gui[t+'Edit']['callback']=='editCriterion' for t in ['baseProduction','droneToughness','droneBreedRate','queenBreedRate','queenLifespan','mutationChance'])
     assert gui['editorMin']['type']==gui['editorMax']['type']=='textbox'

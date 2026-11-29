@@ -156,6 +156,21 @@ def theme_assets(root):
         button.line(5, 3, 94, 3, p['metal'])
         result[name+'.png'] = button.png()
 
+    # Profile row: much shorter than the 100×20 editor buttons, sized to the
+    # captions Aggressive and Reset Profile at font size 8.
+    for name, width, fill in [
+            ('profiletoggle', 56, p['button']), ('profiletogglehover', 56, p['buttonHover']),
+            ('profiletogglepress', 56, p['buttonPressed']),
+            ('profilereset', 68, p['button']), ('profileresethover', 68, p['buttonHover']),
+            ('profileresetpress', 68, p['buttonPressed'])]:
+        small = Surface(width, 14)
+        small.rect(0, 0, width - 1, 13, p['edge'], 2)
+        small.rect(1, 1, width - 2, 12, p['metalLight'], 1)
+        small.rect(2, 2, width - 3, 11, p['metalShade'], 1)
+        small.rect(3, 3, width - 4, 10, fill, 0)
+        small.line(4, 3, width - 5, 3, p['metal'])
+        result[name+'.png'] = small.png()
+
     for name, selected, hover in [('radio', False, False), ('radiohover', False, True),
                                    ('radiochecked', True, False), ('radiocheckedhover', True, True)]:
         radio = Surface(18, 18)

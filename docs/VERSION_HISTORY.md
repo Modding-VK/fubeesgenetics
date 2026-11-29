@@ -1,5 +1,7 @@
 ## 3.0.4-dev
 
+Genetic Queen Filter: Gradual/Aggressive and Reset Profile use 56×14 and 68×14 buttons, 2 px apart, right edge at x=288. The 100×20 art stays on the custom-criterion editor. No new pane script.
+
 Bee swarm pets: species color is baked into `flames`, `swarmCloud` and `swarmHalo` through `animationCustom` when the pod is built. OpenStarbound merges that into the animator once; ember creators do not inherit `colorSwap`. No per-frame `spawnParticle`. Pods crafted before this keep the old grey/gold/cyan motes.
 
 Swarm Assembler: Hex Press `64×72` / `spaces` 8×9. Capture Pod, output and A.I. Chip niches are 16×16 and show the real item textures at scale 1. Queen and drone alcoves use local head-left bees. Pane flips bee icons (`?flipx` over an opaque pad, slots 0–3 only) on the existing 1 s poll. Work arrow is a local 40×22 with a longer shaft and a smaller head; the progress crop stays `floor(progress*40)` by 22.
