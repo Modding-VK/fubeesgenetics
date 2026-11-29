@@ -363,14 +363,25 @@ def check_assets(root, fu_root, native_root):
     monster_types = {d['type'] for p, d in docs.items() if p.suffix == '.monstertype'}
     assert monster_types == {'fubeesgenetics_swarm'}
     swarm_monster = next(d for p, d in docs.items() if p.suffix == '.monstertype')
-    assert swarm_monster['categories'] == ['nanoswarm']
+    assert swarm_monster['categories'] == ['fubeesgenetics_swarm']
     assert swarm_monster['baseParameters']['capturable'] is True
-    assert swarm_monster['baseParameters']['selectedParts'] == {'body': 'nanoswarm'}
-    assert not (mod / 'monsters/fubeesgenetics/swarm/body.monsterpart').exists()
-    swarm_anim = docs[mod / 'monsters/fubeesgenetics/swarm/swarm.animation']
+    assert swarm_monster['baseParameters']['selectedParts'] == {'body': 'fubeesgenetics_swarm'}
+    swarm_dir = mod / 'monsters/fubeesgenetics/swarm'
+    swarm_part = docs[swarm_dir / 'body.monsterpart']
+    assert swarm_part == {
+        'name': 'fubeesgenetics_swarm',
+        'category': 'fubeesgenetics_swarm',
+        'type': 'body',
+        'frames': {'body': 'swarm.png'},
+    }
+    assert png_size(swarm_dir / 'swarm.png') == (192, 96)
+    swarm_frames = asset_json((swarm_dir / 'swarm.frames').read_text())['frameGrid']
+    assert swarm_frames['size'] == [24, 24] and swarm_frames['dimensions'] == [8, 4]
+    assert swarm_frames['names'][0] == [f'idle.{i}' for i in range(1, 9)]
+    swarm_anim = docs[swarm_dir / 'swarm.animation']
     body_idle = swarm_anim['animatedParts']['parts']['body']['partStates']['body']['idle']['properties']['image']
-    assert body_idle.startswith('/monsters/flyers/nanoswarm/nanoswarm.png:')
-    assert '<partImage>' not in body_idle
+    assert body_idle == '<partImage>:<aggro>idle.<frame>'
+    assert all(state.get('loop') for state in swarm_anim['animatedParts']['stateTypes']['body']['states'].values())
     overload_lua = (mod / 'objects/bees/fubeesgenetics/overloadapiary/overloadapiary.lua').read_text()
     assert 'function tryBeeSpawn() end' in overload_lua
     passed('S17 powered apiary has no capturable world-bee species')

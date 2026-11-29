@@ -1,8 +1,8 @@
 ## 3.0.4-dev
 
-Swarm Assembler encapsulation cycle reduced from 60 s to 15 s (`duration` only; `scriptDelta` unchanged).
+Bee swarm pets: ship local Nanobot-equivalent `swarm.png`/`swarm.frames` with relative `body.monsterpart` and `<partImage>` tags so the 8-frame idle cycle runs (fixes single-frame body since spawn). No Nanobot combat port.
 
-Bee swarm pets: hardcode FU `nanoswarm.png` in the animation, keep category/`selectedParts` on the FU relative `nanoswarm` body part, and `capturable=true`. Removes the broken absolute-path `body.monsterpart` from 62eb183 that left first deploy with particles only.
+Swarm Assembler encapsulation cycle reduced from 60 s to 15 s (`duration` only; `scriptDelta` unchanged).
 
 Swarm Assembler: restore `autoCloseCooldown` 3600 plus `openFrameIndex`/`frameCooldown` so opening the container no longer crashes OpenStarbound with a null-to-int conversion.
 

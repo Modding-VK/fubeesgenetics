@@ -93,11 +93,11 @@ function M.buildPod(result)
   for _, vertex in ipairs(hit) do
     vertex[1], vertex[2] = vertex[1] * result.scale, vertex[2] * result.scale
   end
-  -- Use FU nanoswarm body part (relative frames) + capturable like Nanobot pets.
+  -- Local Nanobot-equivalent sheet (swarm.png + swarm.frames) via selectedParts.
   local parameters = {
     seed = result.tier, aggressive = true, shortdescription = name, scale = result.scale,
     capturable = true,
-    selectedParts = {body = "nanoswarm"},
+    selectedParts = {body = "fubeesgenetics_swarm"},
     colorSwap = {["7a7a7a"] = result.color},
     movementSettings = {flySpeed = result.speed},
     behaviorConfig = {
