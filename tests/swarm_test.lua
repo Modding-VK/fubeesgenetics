@@ -15,7 +15,16 @@ local function setup()
   env.storage = {}
   env.entity = {id = function() return 42 end, position = function() return {0, 0} end}
   env.root = {
-    assetJson = function() return fixture.beeData end,
+    assetJson = function(path)
+      if type(path) == "string" and path:find(".particle", 1, true) then
+        return {definition = {
+          type = "ember", size = 1, color = {9, 9, 9, 200},
+          fullbright = path:find("hoverbike", 1, true) ~= nil,
+          variance = {size = 0.2}
+        }}
+      end
+      return fixture.beeData
+    end,
     itemHasTag = function(name, tag)
       return name:match("^bee_") ~= nil and (tag == "bee" or name:match("_" .. tag .. "$") ~= nil)
     end,
@@ -112,6 +121,20 @@ assert(pet.config.parameters.statusSettings.stats.healthRegen.baseValue == large
 assert(pet.config.parameters.capturable == true)
 assert(pet.config.parameters.selectedParts.body == "fubeesgenetics_swarm")
 assert(pet.config.parameters.colorSwap["7a7a7a"] == large.color)
+local emitters = pet.config.parameters.animationCustom.particleEmitters
+local mote = emitters.swarmCloud.particles[1].particle
+local fleck = emitters.swarmCloud.particles[2].particle
+local halo = emitters.swarmHalo.particles[1].particle
+local flame = emitters.flames.particles[1].particle
+assert(mote.color[1] == 255 and mote.color[2] == 116 and mote.color[3] == 64 and mote.color[4] == 200)
+assert(fleck.color[1] == 115 and fleck.color[2] == 52 and fleck.color[3] == 29)
+assert(halo.color[1] == 255 and halo.color[2] == 155 and halo.color[3] == 117)
+assert(flame.color[1] == 255 and flame.color[2] == 116 and flame.fullbright == true)
+assert(emitters.swarmCloud.emissionRate == nil and emitters.deathPoof == nil)
+assert(emitters.swarmCloud.particles[1].particle ~= emitters.swarmCloud.particles[3].particle)
+local other = e.fubeesSwarm.particleEmitters("00ff00")
+assert(other.swarmCloud.particles[1].particle.color[2] == 255)
+assert(mote.color[2] == 116)
 e.update(1)
 assert(slots[6] == pod)
 

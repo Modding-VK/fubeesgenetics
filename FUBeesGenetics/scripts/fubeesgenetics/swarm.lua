@@ -86,6 +86,70 @@ function M.preview(queen, tier)
   }
 end
 
+-- Ember creators bake color when the animator is built. colorSwap only
+-- replaces colors on part images, so the cloud has to carry the species
+-- RGB in animationCustom. The engine merges that once per pet and then
+-- emits from the existing emitters. The pet script does not spawn motes.
+local particleDefs = {}
+local function particleDefinition(path)
+  local cached = particleDefs[path]
+  if cached == nil then
+    local ok, config = pcall(root.assetJson, path)
+    cached = ok and type(config) == "table" and type(config.definition) == "table" and config.definition or false
+    particleDefs[path] = cached
+  end
+  if not cached then return nil end
+  local function clone(value)
+    if type(value) ~= "table" then return value end
+    local copy = {}
+    for key, inner in pairs(value) do copy[key] = clone(inner) end
+    return copy
+  end
+  return clone(cached)
+end
+
+local function tint(definition, r, g, b, scale, white)
+  local function channel(value)
+    return math.floor(value * scale + 255 * white + 0.5)
+  end
+  local alpha = definition.color and definition.color[4] or 255
+  definition.color = {channel(r), channel(g), channel(b), alpha}
+  return {particle = definition}
+end
+
+local function speciesRgb(hex)
+  if type(hex) ~= "string" or not hex:match("^%x%x%x%x%x%x$") then hex = "ffae45" end
+  return tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16)
+end
+
+function M.particleEmitters(hex)
+  local motePath = "/particles/fubeesgenetics_swarmmote.particle"
+  local fleckPath = "/particles/fubeesgenetics_swarmfleck.particle"
+  local emberPath = "/particles/fubeesgenetics_swarmember.particle"
+  if not particleDefinition(motePath) or not particleDefinition(fleckPath) or not particleDefinition(emberPath) then
+    return nil
+  end
+  local r, g, b = speciesRgb(hex)
+  local function painted(path, scale, white)
+    return tint(particleDefinition(path), r, g, b, scale, white)
+  end
+  local flame = particleDefinition("/particles/hoverbikedownthrust.particle")
+  if flame then
+    flame = tint(flame, r, g, b, 1, 0)
+  else
+    flame = painted(emberPath, 1, 0)
+    flame.particle.fullbright = true
+  end
+  return {
+    flames = {particles = {flame}},
+    swarmCloud = {particles = {
+      painted(motePath, 1, 0), painted(fleckPath, 0.45, 0),
+      painted(motePath, 1, 0), painted(fleckPath, 0.45, 0)
+    }},
+    swarmHalo = {particles = {painted(emberPath, 0.72, 0.28), painted(motePath, 1, 0)}}
+  }
+end
+
 function M.buildPod(result)
   local name = result.name
   local hit = {{0.625, 1}, {1, 0.625}, {1, -0.625}, {0.625, -1},
@@ -115,6 +179,8 @@ function M.buildPod(result)
     }},
     swarmCybernetic = result.cybernetic
   }
+  local emitters = M.particleEmitters(result.color)
+  if emitters then parameters.animationCustom = {particleEmitters = emitters} end
   local portrait = root.monsterPortrait(M.type, parameters)
   local description = string.format("%s damage: %g | Health: %g | Armor: %g", result.elementName,
     result.damage, result.health, result.armor)

@@ -99,10 +99,19 @@ gigante do FU.
   Nanobot FU vem sobretudo dos projéteis `hiveswarm` a 0,1 s (física + dano).
   **Tradeoff (SCRIPTING_PERFORMANCE):** não portamos essa cadência. Em troca,
   emitters nativos (`swarmCloud` ~72/s, `swarmHalo` ~28/s, `flames` ~24/s) +
-  particles ember próprias + ecos `bodyB`–`bodyE`. Sem script novo; custo de
+  particles ember próprias + ecos `bodyB`–`bodyE`. Sem script novo no pet; custo de
   partículas do engine, não de projéteis a 10 Hz. Ordem de grandeza ~75 motes
   simultâneos (rate×TTL; vídeo Nanobot cita dezenas–100+), CPU no jogo não
   medida.
+- A cor da espécie entra na cápsula como `animationCustom.particleEmitters`
+  (OpenStarbound faz `jsonMerge` disso no animator **uma vez**, ao criar o
+  monstro). `colorSwap` só substitui cor em imagens de parte; o creator do
+  ember já gravou a cor e não consulta o swap. A nuvem usa o RGB da espécie,
+  o fleck fica em 45% e o halo mistura 28% de branco. `flames` reaproveita o
+  movimento de `hoverbikedownthrust` com esse RGB. Cápsulas fabricadas antes
+  disso continuam com o cinza/ouro/ciano gravado. Sem `spawnParticle` por
+  frame e sem emitters ociosos extras. A leitura dos `.particle` ocorre na
+  fabricação, com cache no script da estação. CPU no jogo não medida.
 
 ### Disparo de ferrão
 
