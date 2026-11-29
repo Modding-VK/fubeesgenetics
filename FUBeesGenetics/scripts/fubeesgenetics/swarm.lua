@@ -2,7 +2,7 @@ require "/bees/genomeLibrary.lua"
 require "/scripts/fubeesgenetics/itemtags.lua"
 require "/scripts/fubeesgenetics/filtercontract.lua"
 
-fubeesSwarm = {type = "fubeesgenetics_swarm", duration = 60}
+fubeesSwarm = {type = "fubeesgenetics_swarm", duration = 15}
 local M = fubeesSwarm
 local beeData
 local profiles = {

@@ -281,7 +281,7 @@ ID para `/spawnitem`: `fubeesgenetics_hybridizer`.
 
 Fabrique na Bee Station após pesquisar **Swarm Encapsulation**. Use uma Queen
 adulta, 1.000, 2.000 ou 3.000 Drones da mesma espécie e genoma, uma Capture Pod
-e um A.I. Chip. A prévia mostra os atributos base antes do ciclo de 60 segundos.
+e um A.I. Chip. A prévia mostra os atributos base antes do ciclo de 15 segundos.
 Consulte [mecânica e roteiro de validação](docs/SWARM_ASSEMBLER.md).
 
 ## Desenvolvimento e GitHub

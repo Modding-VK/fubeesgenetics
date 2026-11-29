@@ -22,7 +22,7 @@ o contrato de identidade do addon. A fabricação aceita estoques antigos
 desde que o item carregue um genoma válido.
 
 O botão **Encapsulate** reserva a Queen, a cápsula, o chip e o maior lote
-completo disponível. Sobras permanecem nos slots. A fabricação dura 60
+completo disponível. Sobras permanecem nos slots. A fabricação dura 15
 segundos de máquina carregada. A seta preenche em âmbar e uma saída ocupada
 retém a cápsula pronta. Uma transferência incompleta devolve os ingredientes
 retirados ou os conserva para nova tentativa quando o slot estiver livre.
