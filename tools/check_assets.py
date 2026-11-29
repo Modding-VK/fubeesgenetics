@@ -362,6 +362,17 @@ def check_assets(root, fu_root, native_root):
     passed('S16 all 595 unique hybrid sheets, 35 parent sheets and three caste frames resolve')
     monster_types = {d['type'] for p, d in docs.items() if p.suffix == '.monstertype'}
     assert monster_types == {'fubeesgenetics_swarm'}
+    swarm_monster = next(d for p, d in docs.items() if p.suffix == '.monstertype')
+    assert swarm_monster['categories'] == ['fubeesgenetics_swarm']
+    assert swarm_monster['baseParameters']['capturable'] is True
+    assert swarm_monster['baseParameters']['selectedParts'] == {'body': 'fubeesgenetics_swarm'}
+    swarm_part = docs[mod / 'monsters/fubeesgenetics/swarm/body.monsterpart']
+    assert swarm_part == {
+        'name': 'fubeesgenetics_swarm',
+        'category': 'fubeesgenetics_swarm',
+        'type': 'body',
+        'frames': {'body': '/monsters/flyers/nanoswarm/nanoswarm.png'},
+    }
     overload_lua = (mod / 'objects/bees/fubeesgenetics/overloadapiary/overloadapiary.lua').read_text()
     assert 'function tryBeeSpawn() end' in overload_lua
     passed('S17 powered apiary has no capturable world-bee species')

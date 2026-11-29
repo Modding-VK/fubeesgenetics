@@ -1,5 +1,7 @@
 ## 3.0.4-dev
 
+Bee swarm pets: own `fubeesgenetics_swarm` monsterpart referencing the FU Nanobot sheet, `selectedParts` + `capturable=true` on the capsule so recall/respawn keeps `partImage` (fixes Medium Orchid Swarm losing the body after radial recall).
+
 Swarm Assembler: restore `autoCloseCooldown` 3600 plus `openFrameIndex`/`frameCooldown` so opening the container no longer crashes OpenStarbound with a null-to-int conversion.
 
 ## 0.2.86-dev

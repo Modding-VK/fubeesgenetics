@@ -51,11 +51,31 @@ velocidade e Queen Breed Rate a regeneração.
 
 A Filled Capture Pod guarda parâmetros resolvidos do monstro. O controlador
 de voo, seguimento, contato e recolhimento vem do Starbound e do FU.
-A configuração de animação adapta a do Nanobot Swarm e referencia a textura
-do FU. O crédito dos recursos e comportamentos de origem é da equipe do FU.
+A configuração de animação adapta a do Nanobot Swarm (`monsters/flyers/nanoswarm`
+no FU pinado em `tools/upstream.json`) e referencia a textura
+`/monsters/flyers/nanoswarm/nanoswarm.png` via `body.monsterpart` na categoria
+própria `fubeesgenetics_swarm`. A cápsula grava `selectedParts`, `colorSwap`
+(`7a7a7a` → cor da espécie) e `capturable=true`, iguais ao contrato do
+Nanobot para o motor manter `partImage` após recall/respawn. O crédito dos
+recursos e comportamentos de origem é da equipe do FU.
+
+O Nanobot dispara projéteis `hiveswarm` a cada 0,1 s (nuvem visual/dano
+elétrico). As bee swarms **não** copiam essa cadência: viola
+[SCRIPTING_PERFORMANCE](SCRIPTING_PERFORMANCE.md). Em troca usam a folha de
+8 frames, partículas `hoverbikedownthrust` e ferrões a cada 4–6 s.
 O zumbido avulso usa um intervalo sorteado de 10 a 60 segundos. Cybernetic
 usa os sons do Nanobot Swarm, e as outras espécies usam o zumbido de abelha
 gigante do FU.
+
+### Recall / persistência visual
+
+Sintoma reportado (Medium Orchid Swarm): 1º spawn OK; após recall o corpo some
+e restam partículas; em recall seguinte aparece pet Glitch padrão. Causa: o
+protótipo usava categoria `nanoswarm` emprestada, sem `body.monsterpart`
+próprio, `capturable=false` e sem `selectedParts` na cápsula — o
+`uniqueParameters` do pet não garantia `partImage` no respawn. A correção
+acima alinha o contrato ao Nanobot; cápsulas antigas herdam
+`selectedParts`/`capturable` dos `baseParameters` no merge.
 
 ### Disparo de ferrão
 
