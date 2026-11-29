@@ -124,17 +124,18 @@ ainda precisam de teste no OpenStarbound.
 
 ## Arte do objeto e scripting
 
-Carcaça e ícone próprios: `swarmassembler.png` (40×32 RGBA) e
-`swarmassemblericon.png` (20×20). Frente + faixa lateral direita; base e
-quatro pés na mesma linha horizontal; câmara-cápsula âmbar no centro,
-baía da Queen à esquerda e banco de três hexágonos de drones à direita.
-Overlays queen/drone herdados do Hybridizer foram removidos: a textura
-própria já desenha baías e cápsula; as parts antigas cobriam o sprite
-(z-order). Restam LED/pod/chip/output fora das baías pintadas.
+Carcaça e ícone próprios: `swarmassembler.png` (48×40 RGBA) e
+`swarmassemblericon.png` (20×20). Ocupação `spaces` 6×5. Frente + faixa
+lateral direita; base e quatro pés na mesma linha horizontal; câmara-cápsula
+âmbar no centro; baías **vazias** da Queen (esquerda) e de três hexágonos de
+drones (direita) para overlays de estado. Molduras Hybridizer
+(`queenRim`/`queenCell`/`droneCell*`) que cobriam a cápsula não voltam;
+só glows FullBright alinhados às baías (`queenGlow`, `droneGlow1`–`3`) mais
+LED/pod/chip/output.
 
-`dualImage` / shell do animator apontam para esses PNGs (não mais o
-Hybridizer). Overlays de estado (Queen/drones/LED/pod) continuam
-declarativos com FullBright e ícones recoloridos; sem scripting decorativo.
+`dualImage` / shell do animator apontam para esses PNGs. Os overlays de
+estado são declarativos (FullBright / ícones recoloridos); o lua só chama
+`setAnimationState` quando o valor muda. Sem scripting decorativo.
 
 A estação tem um callback de mundo por cerca de um segundo com sete
 leituras de slot por atualização normal. Mantém o cache limitado a quatro

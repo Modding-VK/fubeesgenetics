@@ -101,24 +101,27 @@ def check_assets(root, fu_root, native_root):
     swarm_orientation, = swarm_object['orientations']
     assert swarm_object['inventoryIcon'] == 'swarmassemblericon.png'
     assert swarm_orientation['dualImage'] == 'swarmassembler.png'
-    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(5) for y in range(4)}
+    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(6) for y in range(5)}
     swarm_dir = mod / 'objects/bees/fubeesgenetics/swarmassembler'
-    assert png_size(swarm_dir / 'swarmassembler.png') == (40, 32)
+    assert png_size(swarm_dir / 'swarmassembler.png') == (48, 40)
     assert png_size(swarm_dir / 'swarmassemblericon.png') == (20, 20)
     swarm_art = docs[mod / swarm_object['animation'].lstrip('/')]['animatedParts']['parts']
     assert swarm_art['shell']['properties']['image'] == '/objects/bees/fubeesgenetics/swarmassembler/swarmassembler.png'
-    # Own world PNG already paints queen bay / capsule / drone shelves. Legacy
-    # Hybridizer-icon queen* and drone* overlays drew on top of that art
-    # (dark hooks on the amber capsule + floating cells). Keep only shell +
-    # small status overlays outside those bays.
-    assert set(swarm_art) == {'shell', 'ledGlow', 'podDisplay', 'chipGlow', 'outputDisplay'}
+    # Base 48x40 paints empty queen/drone bays + amber capsule. State overlays
+    # (queenGlow, droneGlow1-3, led/pod/chip/output) fill those recesses only —
+    # no queenRim/queenCell/droneCell Hybridizer frames that covered the capsule.
+    expected = {'shell', 'queenGlow', 'droneGlow1', 'droneGlow2', 'droneGlow3',
+                'ledGlow', 'podDisplay', 'chipGlow', 'outputDisplay'}
+    assert set(swarm_art) == expected
     assert swarm_art['shell']['properties'].get('zLevel', 0) == 0
-    assert all(swarm_art[part]['properties']['zLevel'] >= 1
-               for part in ('ledGlow', 'podDisplay', 'chipGlow', 'outputDisplay'))
+    assert all(swarm_art[part]['properties']['zLevel'] >= 1 for part in expected - {'shell'})
+    assert swarm_art['queenGlow']['properties']['fullbright'] is True
+    assert swarm_art['droneGlow1']['properties']['fullbright'] is True
     assert swarm_art['ledGlow']['properties']['fullbright'] is True
     assert swarm_art['chipGlow']['properties']['fullbright'] is True
-    assert not {'queenRim', 'queenCell', 'queenGlow', 'droneCell1', 'droneGlow1',
-                'droneCell2', 'droneGlow2', 'droneCell3', 'droneGlow3'} & set(swarm_art)
+    assert not {'queenRim', 'queenCell', 'droneCell1', 'droneCell2', 'droneCell3'} & set(swarm_art)
+    assert 'on' in swarm_art['queenGlow']['partStates']['queen']
+    assert 'level1' in swarm_art['droneGlow1']['partStates']['gauge']
 
     orientation, = obj['orientations']
     assert obj['printable'] is False and orientation['anchors'] == ['bottom']

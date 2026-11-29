@@ -85,11 +85,106 @@
           "zLevel": 0
         }
       },
+      "queenGlow": {
+        "properties": {
+          "offset": [
+            0.5,
+            2.0
+          ],
+          "centered": false,
+          "fullbright": true,
+          "zLevel": 2
+        },
+        "partStates": {
+          "queen": {
+            "on": {
+              "properties": {
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffcf67?scalenearest=0.45"
+              }
+            }
+          }
+        }
+      },
+      "droneGlow1": {
+        "properties": {
+          "offset": [
+            4.05,
+            0.9
+          ],
+          "centered": false,
+          "fullbright": true,
+          "zLevel": 2
+        },
+        "partStates": {
+          "gauge": {
+            "level1": {
+              "properties": {
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+              }
+            },
+            "level2": {
+              "properties": {
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+              }
+            },
+            "level3": {
+              "properties": {
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+              }
+            }
+          }
+        }
+      },
+      "droneGlow2": {
+        "properties": {
+          "offset": [
+            4.05,
+            1.9
+          ],
+          "centered": false,
+          "fullbright": true,
+          "zLevel": 2
+        },
+        "partStates": {
+          "gauge": {
+            "level2": {
+              "properties": {
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+              }
+            },
+            "level3": {
+              "properties": {
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+              }
+            }
+          }
+        }
+      },
+      "droneGlow3": {
+        "properties": {
+          "offset": [
+            4.05,
+            2.9
+          ],
+          "centered": false,
+          "fullbright": true,
+          "zLevel": 2
+        },
+        "partStates": {
+          "gauge": {
+            "level3": {
+              "properties": {
+                "image": "/interface/fubeesgenetics/hybridizer/icon.png?setcolor=ffc457?scalenearest=0.3"
+              }
+            }
+          }
+        }
+      },
       "ledGlow": {
         "properties": {
           "offset": [
-            0.6,
-            0.9
+            0.65,
+            0.85
           ],
           "centered": false,
           "fullbright": true,
@@ -113,7 +208,7 @@
       "podDisplay": {
         "properties": {
           "offset": [
-            0.45,
+            0.55,
             0.35
           ],
           "centered": false,
@@ -133,8 +228,8 @@
       "chipGlow": {
         "properties": {
           "offset": [
-            0.35,
-            2.55
+            0.7,
+            3.55
           ],
           "centered": false,
           "fullbright": true,
@@ -153,7 +248,7 @@
       "outputDisplay": {
         "properties": {
           "offset": [
-            3.55,
+            4.05,
             0.35
           ],
           "centered": false,

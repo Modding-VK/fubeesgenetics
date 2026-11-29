@@ -1,10 +1,12 @@
 ## 3.0.4-dev
 
+Swarm Assembler: larger own-world sprite `48×40` (`spaces` 6×5); empty queen/drone bays on the base PNG; restore state overlays `queenGlow` + `droneGlow1`–`3` (bottom-up gauge) plus LED/pod/chip/output. No Hybridizer rim/cell frames that covered the capsule. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+
 Bee swarm pets: absolute `swarm.png` path; body echoes; native `swarmCloud`/`swarmHalo` ember emitters (~dozens of independent motes) instead of `hiveswarm` 0.1 s projectiles (SCRIPTING_PERFORMANCE tradeoff). Keep looping idle / aggro tag; no Nanobot combat port.
 
 Swarm Assembler: drop Hybridizer queen*/drone* overlays that covered the own-world PNG capsule; keep shell + LED/pod/chip/output status.
 
-Swarm Assembler: own world sprite and inventory icon (`swarmassembler.png` 40×32, `swarmassemblericon.png` 20×20); object/`dualImage` and animation shell no longer reuse Hybridizer art. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+Swarm Assembler: own world sprite and inventory icon (`swarmassembler.png` initially 40×32, later 48×40; `swarmassemblericon.png` 20×20); object/`dualImage` and animation shell no longer reuse Hybridizer art.
 
 Bee swarm body: drop `foundTargetActions` `action-animate`/`animationTime` (froze after ~4 frames on spawn and in the radial portrait). Keep looping `idle` and flip the `aggro` global tag only while hostile.
 
