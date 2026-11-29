@@ -7,58 +7,58 @@
         "states": {
           "idle": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true,
             "properties": {}
           },
           "swoopwindup": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true,
             "properties": {}
           },
           "swoop": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true,
             "properties": {}
           },
           "swoopwinddown": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true
           },
           "fly": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true,
             "properties": {}
           },
           "charge": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true,
             "properties": {}
           },
           "aggro": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true
           },
           "aggroidle": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "loop": true
           },
           "fire": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "properties": {},
             "loop": true
           },
           "fire2": {
             "frames": 8,
-            "cycle": 0.8,
+            "cycle": 0.5,
             "properties": {},
             "loop": true
           }
@@ -110,6 +110,294 @@
           "offset": [
             0,
             -0.5
+          ]
+        },
+        "partStates": {
+          "body": {
+            "idle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "charge": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoop": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwindup": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwinddown": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "fly": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "aggroidle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "aggro": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "fire2": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire2.<frame>"
+              }
+            },
+            "fire": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire.<frame>"
+              }
+            }
+          },
+          "damage": {
+            "stunned": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:hurt.<frame>"
+              }
+            }
+          }
+        }
+      },
+      "bodyB": {
+        "properties": {
+          "transformationGroups": [
+            "body"
+          ],
+          "offset": [
+            0.45,
+            -0.15
+          ]
+        },
+        "partStates": {
+          "body": {
+            "idle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "charge": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoop": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwindup": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwinddown": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "fly": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "aggroidle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "aggro": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "fire2": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire2.<frame>"
+              }
+            },
+            "fire": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire.<frame>"
+              }
+            }
+          },
+          "damage": {
+            "stunned": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:hurt.<frame>"
+              }
+            }
+          }
+        }
+      },
+      "bodyC": {
+        "properties": {
+          "transformationGroups": [
+            "body"
+          ],
+          "offset": [
+            -0.4,
+            -0.3
+          ]
+        },
+        "partStates": {
+          "body": {
+            "idle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "charge": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoop": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwindup": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwinddown": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "fly": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "aggroidle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "aggro": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "fire2": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire2.<frame>"
+              }
+            },
+            "fire": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire.<frame>"
+              }
+            }
+          },
+          "damage": {
+            "stunned": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:hurt.<frame>"
+              }
+            }
+          }
+        }
+      },
+      "bodyD": {
+        "properties": {
+          "transformationGroups": [
+            "body"
+          ],
+          "offset": [
+            0.2,
+            -0.8
+          ]
+        },
+        "partStates": {
+          "body": {
+            "idle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "charge": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoop": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwindup": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "swoopwinddown": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "fly": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>"
+              }
+            },
+            "aggroidle": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "aggro": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:aggro.<frame>"
+              }
+            },
+            "fire2": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire2.<frame>"
+              }
+            },
+            "fire": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:fire.<frame>"
+              }
+            }
+          },
+          "damage": {
+            "stunned": {
+              "properties": {
+                "image": "/monsters/fubeesgenetics/swarm/swarm.png:hurt.<frame>"
+              }
+            }
+          }
+        }
+      },
+      "bodyE": {
+        "properties": {
+          "transformationGroups": [
+            "body"
+          ],
+          "offset": [
+            -0.25,
+            -0.65
           ]
         },
         "partStates": {

@@ -1,6 +1,6 @@
 ## 3.0.4-dev
 
-Bee swarm pets: hardcode `/monsters/fubeesgenetics/swarm/swarm.png` in `swarm.animation` (and absolute path in `body.monsterpart`) so the 8×4 body sheet draws on deploy; PAK `0a588b3` with `<partImage>`+relative part showed particles only (video 15-16-58). Keep looping idle / aggro tag; no Nanobot combat port.
+Bee swarm pets: absolute local `swarm.png` path so the body draws; four offset echo parts (`bodyB`–`bodyE`) + 0.5 s idle cycle approximate Nanobot cloud volume without `hiveswarm` 0.1 s projectiles. Keep looping idle / aggro tag; no Nanobot combat port.
 
 Swarm Assembler: own world sprite and inventory icon (`swarmassembler.png` 40×32, `swarmassemblericon.png` 20×20); object/`dualImage` and animation shell no longer reuse Hybridizer art. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
 

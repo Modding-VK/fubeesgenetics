@@ -426,7 +426,16 @@ def check_assets(root, fu_root, native_root):
     # Hardcoded absolute sheet (not <partImage>): video 15-16-58 showed particles
     # only with partImage+relative monsterpart. Local swarm.frames still cycles.
     assert body_idle == '/monsters/fubeesgenetics/swarm/swarm.png:<aggro>idle.<frame>'
-    assert all(state.get('loop') for state in swarm_anim['animatedParts']['stateTypes']['body']['states'].values())
+    body_states = swarm_anim['animatedParts']['stateTypes']['body']['states']
+    assert all(state.get('loop') for state in body_states.values())
+    assert body_states['idle']['frames'] == 8 and body_states['idle']['cycle'] == 0.5
+    # Nanobot visual volume is mostly hiveswarm projectiles (not body parts). We
+    # approximate with static offset echoes of the same looping sheet (no scripts).
+    echo_parts = ('bodyB', 'bodyC', 'bodyD', 'bodyE')
+    assert set(swarm_anim['animatedParts']['parts']) == {'body', *echo_parts}
+    for echo in echo_parts:
+        assert swarm_anim['animatedParts']['parts'][echo]['partStates'] == (
+            swarm_anim['animatedParts']['parts']['body']['partStates'])
     for state_name, expected in (
         ('aggro', 'aggro'), ('fire', 'fire'), ('fire2', 'fire2'),
     ):
