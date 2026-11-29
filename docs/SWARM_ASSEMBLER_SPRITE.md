@@ -31,11 +31,21 @@
 - `shell` zLevel 0; overlays zLevel ≥ 1
 - Sem `queenRim` / `queenCell` / `droneCell*`
 
+## Referências de arte
+
+- Prancha e PNGs: store do projeto `media/swarmassembler/reference-board-3x.png`
+  e `media/swarmassembler/refs/` (vanilla Apex Pod / Pixel Compressor / Terramart,
+  FU Apiary–Bee Station–Refuge, Analyzer / Hybridizer / Auto Refugee).
+- Medidas: [SPRITE_SOURCES](SPRITE_SOURCES.md); estilo: Starbounder Guide:Art
+  (4 tons, sem dither) + [STARBOUND_MACHINE_SPRITES](STARBOUND_MACHINE_SPRITES.md).
+- Fluxo de tools: store
+  `docs/assembler-art-tooling.md` (`/home/ubuntu/pixel-art-tools`).
+
 ## Entrega
 
 - PNGs + `.animation` / `.object` em
   `FUBeesGenetics/objects/bees/fubeesgenetics/swarmassembler/`
-- Método: Pillow + `hue_ramp` (pixel-art-tools); RGBA opaco/transparente
+- Método: Pillow + PixelForge (`hue_ramp`, `quality_audit`); RGBA 0/255
 - Prévias: `media/swarmassembler/` no store do projeto
 - QA: `quality_audit.py` no PNG; `run_checks.py`
 - Conferência OpenStarbound pendente (PAK só via Action)

@@ -1,6 +1,8 @@
 ## 3.0.4-dev
 
-Swarm Assembler: new Hive Encapsulation Cradle world sprite `64×72` (`spaces` 8×9) — amber pressure-egg in a metal cradle, not a Hybridizer 3-column cabinet; empty queen hatch + drone magazine bays; state overlays retained. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+Swarm Assembler: refine Cradle `64×72` with Starbound 4-shade / Analyzer steel + Apex-pod capsule-in-frame language (refs in project media); tooling flow documented for pixel-art-tools. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+
+Swarm Assembler: new Hive Encapsulation Cradle world sprite `64×72` (`spaces` 8×9) — amber pressure-egg in a metal cradle, not a Hybridizer 3-column cabinet; empty queen hatch + drone magazine bays; state overlays retained.
 
 Bee swarm pets: absolute `swarm.png` path; body echoes; native `swarmCloud`/`swarmHalo` ember emitters (~dozens of independent motes) instead of `hiveswarm` 0.1 s projectiles (SCRIPTING_PERFORMANCE tradeoff). Keep looping idle / aggro tag; no Nanobot combat port.
 
