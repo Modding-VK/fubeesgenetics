@@ -101,9 +101,9 @@ def check_assets(root, fu_root, native_root):
     swarm_orientation, = swarm_object['orientations']
     assert swarm_object['inventoryIcon'] == 'swarmassemblericon.png'
     assert swarm_orientation['dualImage'] == 'swarmassembler.png'
-    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(7) for y in range(8)}
+    assert set(map(tuple, swarm_orientation['spaces'])) == {(x, y) for x in range(8) for y in range(9)}
     swarm_dir = mod / 'objects/bees/fubeesgenetics/swarmassembler'
-    assert png_size(swarm_dir / 'swarmassembler.png') == (56, 64)
+    assert png_size(swarm_dir / 'swarmassembler.png') == (64, 72)
     assert png_size(swarm_dir / 'swarmassemblericon.png') == (20, 20)
     swarm_art = docs[mod / swarm_object['animation'].lstrip('/')]['animatedParts']['parts']
     assert swarm_art['shell']['properties']['image'] == '/objects/bees/fubeesgenetics/swarmassembler/swarmassembler.png'

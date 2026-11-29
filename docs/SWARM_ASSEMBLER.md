@@ -124,14 +124,12 @@ ainda precisam de teste no OpenStarbound.
 
 ## Arte do objeto e scripting
 
-Carcaça e ícone próprios: `swarmassembler.png` (**56×64** RGBA) e
-`swarmassemblericon.png` (20×20). Ocupação `spaces` **7×8**. Frente + faixa
-lateral direita; base e quatro pés na mesma linha horizontal; câmara-cápsula
-âmbar alta no centro; baías **vazias** da Queen (esquerda) e de três hexágonos
-de drones (direita) para overlays de estado. Molduras Hybridizer
-(`queenRim`/`queenCell`/`droneCell*`) que cobriam a cápsula não voltam;
-só glows FullBright alinhados às baías (`queenGlow`, `droneGlow1`–`3`) mais
-LED/pod/chip/output.
+Carcaça e ícone próprios: `swarmassembler.png` (**64×72** RGBA, silhueta
+berço + ovo âmbar — não gabinete Hybridizer) e `swarmassemblericon.png`
+(20×20). Ocupação `spaces` **8×9**. Frente + lateral direita; quatro pés na
+mesma linha; baías **vazias** (escotilha Queen, magazine de drones, pod/chip/
+saída) para overlays. Sem molduras `queenRim`/`queenCell`/`droneCell*`;
+glows `queenGlow` / `droneGlow1`–`3` + LED/pod/chip/output.
 
 `dualImage` / shell do animator apontam para esses PNGs. Os overlays de
 estado são declarativos (FullBright / ícones recoloridos); o lua só chama

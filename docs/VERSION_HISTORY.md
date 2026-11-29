@@ -1,6 +1,6 @@
 ## 3.0.4-dev
 
-Swarm Assembler: taller own-world sprite `56×64` (`spaces` 7×8); empty queen/drone bays; state overlays `queenGlow` + `droneGlow1`–`3` (bottom-up) plus LED/pod/chip/output. Replaces interim `48×40`. No Hybridizer rim/cell frames. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
+Swarm Assembler: new Hive Encapsulation Cradle world sprite `64×72` (`spaces` 8×9) — amber pressure-egg in a metal cradle, not a Hybridizer 3-column cabinet; empty queen hatch + drone magazine bays; state overlays retained. See [SWARM_ASSEMBLER_SPRITE.md](SWARM_ASSEMBLER_SPRITE.md).
 
 Bee swarm pets: absolute `swarm.png` path; body echoes; native `swarmCloud`/`swarmHalo` ember emitters (~dozens of independent motes) instead of `hiveswarm` 0.1 s projectiles (SCRIPTING_PERFORMANCE tradeoff). Keep looping idle / aggro tag; no Nanobot combat port.
 
