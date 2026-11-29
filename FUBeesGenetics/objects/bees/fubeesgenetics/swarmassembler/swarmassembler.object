@@ -10,6 +10,9 @@
   "price": 7200,
   "slotCount": 7,
   "smashOnBreak": true,
+  "openFrameIndex": 0,
+  "frameCooldown": 1,
+  "autoCloseCooldown": 3600,
   "inventoryIcon": "/objects/bees/fubeesgenetics/hybridizer/hybridizericon.png",
   "hasWindowIcon": false,
   "orientations": [

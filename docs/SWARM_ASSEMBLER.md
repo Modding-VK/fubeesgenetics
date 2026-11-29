@@ -1,9 +1,16 @@
 # Swarm Assembler
 
-Protótipo de desenvolvimento 3.0.3-dev. A pesquisa Swarm Encapsulation fica
+Protótipo de desenvolvimento 3.0.4-dev. A pesquisa Swarm Encapsulation fica
 depois de Genetic Stabilization. O blueprint é fabricado na Bee Station com
 3 A.I. Chips, 8 Durasteel Bars, 5 Laser Diodes e 4 Reinforced Glass.
 O ID de teste é `fubeesgenetics_swarmassembler`.
+
+A 3.0.3-dev omitia `autoCloseCooldown` no objeto. O OpenStarbound chama
+`configValue("autoCloseCooldown").toInt()` em `ContainerObject::containerOpen`
+sem default; o valor nulo derrubava o cliente ao interagir. A 3.0.4-dev
+define `openFrameIndex` 0, `frameCooldown` 1 e `autoCloseCooldown` 3600, como as
+demais máquinas do addon. Só metadados estáticos; sem custo recorrente novo
+de scripting.
 
 ## Fabricação
 

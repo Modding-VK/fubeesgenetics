@@ -73,6 +73,9 @@ def check_assets(root, fu_root, native_root):
     swarm_grids = {name: (widget['slotOffset'], widget['dimensions']) for name, widget in swarm_ui.items()
                    if isinstance(widget, dict) and widget.get('type') == 'itemgrid'}
     assert swarm_object['slotCount'] == 7
+    assert swarm_object['openFrameIndex'] == 0 and swarm_object['frameCooldown'] == 1
+    assert swarm_object['autoCloseCooldown'] == 3600
+    assert all(d.get('autoCloseCooldown') == 3600 for _, d in objects if d.get('objectType') == 'container')
     assert swarm_grids == {'itemGrid': (0, [4, 1]), 'itemGrid2': (4, [2, 1]), 'outputItemGrid': (6, [1, 1])}
     swarm_art = docs[mod / swarm_object['animation'].lstrip('/')]['animatedParts']['parts']
     assert all(swarm_art[part]['properties']['fullbright']

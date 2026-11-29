@@ -1,3 +1,7 @@
+## 3.0.4-dev
+
+Swarm Assembler: restore `autoCloseCooldown` 3600 plus `openFrameIndex`/`frameCooldown` so opening the container no longer crashes OpenStarbound with a null-to-int conversion.
+
 ## 0.2.86-dev
 
 Added Bee Genetic Microscope: instant bee-only genome revelation with two slots, no currency or research output, and a recipe using 1 N. Electron Microscope, 5 A.I. Chips and 20 Laser Diodes.
