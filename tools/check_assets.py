@@ -454,8 +454,10 @@ def check_assets(root, fu_root, native_root):
         assert image == f'/monsters/fubeesgenetics/swarm/swarm.png:{expected}.<frame>', (state_name, image)
     swarm_emitters = swarm_anim['particleEmitters']
     assert swarm_emitters['swarmCloud']['active'] is True
-    assert swarm_emitters['swarmCloud']['emissionRate'] >= 40
+    # Video 15-53-39: Nanobot holds dozens–100+ concurrent dots; keep cloud dense.
+    assert swarm_emitters['swarmCloud']['emissionRate'] >= 60
     assert swarm_emitters['swarmHalo']['active'] is True
+    assert swarm_emitters['swarmHalo']['emissionRate'] >= 20
     mote_kinds = {
         p['particle']
         for emitter in ('swarmCloud', 'swarmHalo')

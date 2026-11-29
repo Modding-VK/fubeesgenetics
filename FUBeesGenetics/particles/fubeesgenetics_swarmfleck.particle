@@ -24,7 +24,7 @@
       10,
       10
     ],
-    "timeToLive": 0.45,
+    "timeToLive": 0.6,
     "layer": "middle",
     "variance": {
       "initialVelocity": [
@@ -36,7 +36,7 @@
         5
       ],
       "size": 0.35,
-      "timeToLive": 0.2
+      "timeToLive": 0.25
     }
   }
 }

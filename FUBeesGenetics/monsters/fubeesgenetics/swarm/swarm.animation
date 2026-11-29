@@ -482,7 +482,7 @@
   "particleEmitters": {
     "flames": {
       "active": true,
-      "emissionRate": 20,
+      "emissionRate": 24,
       "offsetRegion": [
         -0.75,
         -1.35,
@@ -572,12 +572,12 @@
     },
     "swarmCloud": {
       "active": true,
-      "emissionRate": 48,
+      "emissionRate": 72,
       "offsetRegion": [
-        -1.1,
-        -1.4,
-        1.1,
-        1.4
+        -1.25,
+        -1.55,
+        1.25,
+        1.55
       ],
       "particles": [
         {
@@ -596,12 +596,12 @@
     },
     "swarmHalo": {
       "active": true,
-      "emissionRate": 18,
+      "emissionRate": 28,
       "offsetRegion": [
-        -1.6,
-        -1.7,
-        1.6,
-        1.7
+        -1.85,
+        -1.9,
+        1.85,
+        1.9
       ],
       "particles": [
         {

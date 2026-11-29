@@ -98,12 +98,11 @@ gigante do FU.
   folha única; Orchid vermelho também usa sprites separados. O volume do
   Nanobot FU vem sobretudo dos projéteis `hiveswarm` a 0,1 s (física + dano).
   **Tradeoff (SCRIPTING_PERFORMANCE):** não portamos essa cadência. Em troca,
-  emitters nativos do animator (`swarmCloud` ~48/s, `swarmHalo` ~18/s,
-  `flames`/`hoverbikedownthrust` ~20/s) + particles ember próprias
-  (`fubeesgenetics_swarmmote`/`fleck`/`ember`) + ecos `bodyB`–`bodyE`.
-  Sem script novo; custo é de partículas do engine, não da fila de scripting
-  nem de projéteis a 10 Hz. Ordem de grandeza ~40 motes simultâneos (rate×TTL),
-  não medido em CPU no jogo.
+  emitters nativos (`swarmCloud` ~72/s, `swarmHalo` ~28/s, `flames` ~24/s) +
+  particles ember próprias + ecos `bodyB`–`bodyE`. Sem script novo; custo de
+  partículas do engine, não de projéteis a 10 Hz. Ordem de grandeza ~75 motes
+  simultâneos (rate×TTL; vídeo Nanobot cita dezenas–100+), CPU no jogo não
+  medida.
 
 ### Disparo de ferrão
 

@@ -24,7 +24,7 @@
       8,
       12
     ],
-    "timeToLive": 0.4,
+    "timeToLive": 0.55,
     "layer": "front",
     "variance": {
       "initialVelocity": [
@@ -36,7 +36,7 @@
         4
       ],
       "size": 0.3,
-      "timeToLive": 0.15
+      "timeToLive": 0.2
     }
   }
 }
