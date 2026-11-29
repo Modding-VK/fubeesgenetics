@@ -1,6 +1,6 @@
 ## 3.0.4-dev
 
-Genetic Queen Filter: Gradual/Aggressive and Reset Profile use 56×14 and 68×14 buttons, 2 px apart, right edge at x=288. The 100×20 art stays on the custom-criterion editor. No new pane script.
+Genetic Queen Filter: Gradual/Aggressive is 46×14 and Reset Profile is 52×14, font 6, 2 px apart, right edge at x=288. The 100×20 art stays on the custom-criterion editor. No new pane script.
 
 Bee swarm pets: species color is baked into `flames`, `swarmCloud` and `swarmHalo` through `animationCustom` when the pod is built. OpenStarbound merges that into the animator once; ember creators do not inherit `colorSwap`. No per-frame `spawnParticle`. Pods crafted before this keep the old grey/gold/cyan motes.
 

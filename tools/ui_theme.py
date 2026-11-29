@@ -156,13 +156,12 @@ def theme_assets(root):
         button.line(5, 3, 94, 3, p['metal'])
         result[name+'.png'] = button.png()
 
-    # Profile row: much shorter than the 100×20 editor buttons, sized to the
-    # captions Aggressive and Reset Profile at font size 8.
+    # Profile row: short buttons sized to font 6 captions (Aggressive / Reset Profile).
     for name, width, fill in [
-            ('profiletoggle', 56, p['button']), ('profiletogglehover', 56, p['buttonHover']),
-            ('profiletogglepress', 56, p['buttonPressed']),
-            ('profilereset', 68, p['button']), ('profileresethover', 68, p['buttonHover']),
-            ('profileresetpress', 68, p['buttonPressed'])]:
+            ('profiletoggle', 46, p['button']), ('profiletogglehover', 46, p['buttonHover']),
+            ('profiletogglepress', 46, p['buttonPressed']),
+            ('profilereset', 52, p['button']), ('profileresethover', 52, p['buttonHover']),
+            ('profileresetpress', 52, p['buttonPressed'])]:
         small = Surface(width, 14)
         small.rect(0, 0, width - 1, 13, p['edge'], 2)
         small.rect(1, 1, width - 2, 12, p['metalLight'], 1)

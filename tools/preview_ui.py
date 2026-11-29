@@ -80,14 +80,15 @@ for(const [name,w] of Object.entries(config.gui)){
   // Native draggable area [-2,-2,19,19], child center (9,9).
   place(e,x-2,y-2,21,21,w.zlevel??0);
  }else if(w.type==='button'){
-  const e=document.createElement('button');e.className='button '+(name==='close'?'close':'reset');e.id=name;
+  const file=w.base.split('/').pop();const [bw,bh]=sizes[file];
+  const e=document.createElement('button');e.className='button';e.id=name;
   const bg=image(w.base);e.append(bg);if(w.caption){const t=document.createElement('span');t.className='caption';t.textContent=w.caption;
    const [dx,dy]=w.textOffset??[0,0];t.style.left=`calc(50% + ${dx}px)`;t.style.top=`calc(50% - ${dy}px)`;t.style.fontSize=(w.fontSize??8)+'px';e.append(t)}
+  place(e,x,y,bw,bh);
   const show=f=>bg.src=images[f.split('/').pop()];e.onmouseenter=()=>show(w.hover);e.onmouseleave=()=>show(w.base);
   e.onmousedown=()=>show(w.pressed??w.base);e.onmouseup=()=>show(w.hover);
   if(name==='resetProfile')e.onclick=()=>{for(const id of Object.keys(example))document.getElementById(id).textContent=id==='family'?'Family: —':id==='subspecies'?'Subspecies: —':id==='status'?'Status: Waiting for input':id==='lastResult'?'Last result: —':'—'};
   if(name==='referenceMode')e.onclick=()=>{const t=e.querySelector('.caption');if(t)t.textContent=t.textContent==='Aggressive'?'Gradual':'Aggressive'};
-  place(e,x,y);
  }else if(w.type==='radioGroup'){
   let selected=name==='droneBreedRateModes'?1:name==='mutationChanceModes'?2:0;
   const buttons=[];const redraw=()=>buttons.forEach((b,i)=>b.firstChild.src=images[i===selected?'radiochecked.png':'radio.png']);
